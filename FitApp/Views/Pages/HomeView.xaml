@@ -1,0 +1,16 @@
+<!-- Home page. Workout buttons and summary cards are added in build step 4. -->
+<UserControl x:Class="FitApp.Views.Pages.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="{Binding Greeting}" Style="{StaticResource TitleText}" FontSize="32" />
+        <TextBlock Text="{DynamicResource Home_Subtitle}" Style="{StaticResource SubtitleText}" Margin="0,4,0,24" />
+
+        <Border Style="{StaticResource Card}">
+            <TextBlock Text="{DynamicResource Common_ComingSoon}" Style="{StaticResource SubtitleText}" />
+        </Border>
+
+        <!-- Health disclaimer required by the spec -->
+        <TextBlock Text="{DynamicResource Disclaimer}" Style="{StaticResource SubtitleText}" FontSize="12" Margin="0,24,0,0" />
+    </StackPanel>
+</UserControl>

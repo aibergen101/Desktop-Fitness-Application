@@ -1,0 +1,43 @@
+<Application x:Class="FitApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:FitApp.ViewModels"
+             xmlns:pages="clr-namespace:FitApp.ViewModels.Pages"
+             xmlns:views="clr-namespace:FitApp.Views"
+             xmlns:pageViews="clr-namespace:FitApp.Views.Pages"
+             xmlns:conv="clr-namespace:FitApp.Converters">
+    <!-- No StartupUri: App.xaml.cs prepares the database and theme first, then opens MainWindow. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- The theme (colors). ThemeService swaps this one at runtime. -->
+                <ResourceDictionary Source="Themes/Dark.xaml" />
+                <!-- All the text of the app. LanguageService swaps this one. -->
+                <ResourceDictionary Source="Languages/en.xaml" />
+                <!-- Button, input and card styles, shared by all themes. -->
+                <ResourceDictionary Source="Themes/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters used in the views -->
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:StepToVisibilityConverter x:Key="StepToVisibility" />
+            <conv:InverseBoolConverter x:Key="InverseBool" />
+            <conv:HasTextToBoolConverter x:Key="HasTextToBool" />
+
+            <!--
+                ViewModel → View mapping. This is the heart of the navigation:
+                when a ContentControl's content is a WelcomeViewModel, WPF draws a WelcomeView for it, and so on.
+            -->
+            <DataTemplate DataType="{x:Type vm:WelcomeViewModel}"><views:WelcomeView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:OnboardingViewModel}"><views:OnboardingView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LoginViewModel}"><views:LoginView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ShellViewModel}"><views:ShellView /></DataTemplate>
+
+            <!-- Sidebar pages -->
+            <DataTemplate DataType="{x:Type pages:HomeViewModel}"><pageViews:HomeView /></DataTemplate>
+            <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pageViews:SettingsView /></DataTemplate>
+            <!-- Any other page without its own View yet (matched through the base class) -->
+            <DataTemplate DataType="{x:Type pages:PageViewModel}"><pageViews:PlaceholderView /></DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

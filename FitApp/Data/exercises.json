@@ -1,0 +1,110 @@
+[
+  {
+    "Name": "Squat",
+    "MuscleGroup": "Legs",
+    "TechniqueSteps": "Stand with feet shoulder-width apart, bar resting on your upper back.\nBrace your core and take a deep breath.\nPush your hips back and bend your knees to lower down.\nGo down until your thighs are at least parallel to the floor.\nDrive through your whole foot to stand back up.",
+    "Tips": "Keep your chest up and your back neutral.\nKnees track in the same direction as your toes.\nBreathe out at the top, not at the bottom.",
+    "CommonMistakes": "Knees caving inward.\nHeels lifting off the floor.\nRounding the lower back at the bottom.",
+    "VideoPath": "Media/Exercises/squat.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Deadlift",
+    "MuscleGroup": "Back",
+    "TechniqueSteps": "Stand with the bar over the middle of your feet.\nBend down and grip the bar just outside your legs.\nFlatten your back, chest up, shoulders over the bar.\nPush the floor away and stand up, keeping the bar close to your body.\nLower the bar back down with the same straight back.",
+    "Tips": "Think of it as pushing with your legs, not pulling with your back.\nKeep the bar touching your legs the whole way.\nLock out by squeezing your glutes, not by leaning back.",
+    "CommonMistakes": "Rounding the back.\nLetting the bar drift away from the body.\nJerking the bar off the floor.",
+    "VideoPath": "Media/Exercises/deadlift.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Bench press",
+    "MuscleGroup": "Chest",
+    "TechniqueSteps": "Lie on the bench with your eyes under the bar.\nGrip the bar a little wider than shoulder-width.\nSqueeze your shoulder blades together and plant your feet.\nLower the bar to your mid-chest with control.\nPress the bar back up over your shoulders.",
+    "Tips": "Keep your wrists straight above your elbows.\nElbows at about 45 degrees from your body.\nUse a spotter for heavy sets.",
+    "CommonMistakes": "Bouncing the bar off the chest.\nLifting the hips off the bench.\nFlaring the elbows out to 90 degrees.",
+    "VideoPath": "Media/Exercises/bench-press.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Overhead press",
+    "MuscleGroup": "Shoulders",
+    "TechniqueSteps": "Stand with the bar resting on your front shoulders.\nGrip just outside shoulder-width, elbows slightly in front of the bar.\nBrace your core and squeeze your glutes.\nPress the bar straight up, moving your head back slightly to let it pass.\nFinish with the bar over the middle of your head, arms locked.",
+    "Tips": "Keep your ribs down, don't lean back.\nPush your head through once the bar passes your face.\nKeep your forearms vertical.",
+    "CommonMistakes": "Arching the lower back.\nPressing the bar forward instead of up.\nUsing the legs to push the weight.",
+    "VideoPath": "Media/Exercises/overhead-press.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Barbell row",
+    "MuscleGroup": "Back",
+    "TechniqueSteps": "Hold the bar with an overhand grip, hands shoulder-width apart.\nHinge at the hips until your torso is around 45 degrees.\nLet the bar hang at arm's length.\nPull the bar to your lower chest or upper belly.\nLower it under control.",
+    "Tips": "Lead with your elbows.\nSqueeze your shoulder blades at the top.\nKeep your back flat throughout.",
+    "CommonMistakes": "Standing up too much during the pull.\nUsing momentum to swing the weight.\nRounding the back.",
+    "VideoPath": "Media/Exercises/barbell-row.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Pull-up",
+    "MuscleGroup": "Back",
+    "TechniqueSteps": "Hang from the bar with hands a little wider than shoulder-width, palms facing away.\nPull your shoulder blades down and back.\nPull yourself up until your chin is over the bar.\nLower yourself all the way down with control.",
+    "Tips": "Start with a dead hang each rep.\nUse resistance bands if you can't do one yet.\nKeep your legs still.",
+    "CommonMistakes": "Half reps.\nSwinging or kicking.\nShrugging the shoulders up to the ears.",
+    "VideoPath": "Media/Exercises/pull-up.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Push-up",
+    "MuscleGroup": "Chest",
+    "TechniqueSteps": "Start in a plank position, hands slightly wider than shoulders.\nKeep your body in a straight line from head to heels.\nLower your chest towards the floor.\nPush back up to the start.",
+    "Tips": "Squeeze your glutes and core.\nElbows at about 45 degrees.\nDo them on your knees or against a bench to make them easier.",
+    "CommonMistakes": "Sagging hips.\nNot going low enough.\nHead dropping forward.",
+    "VideoPath": "Media/Exercises/push-up.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Lunge",
+    "MuscleGroup": "Legs",
+    "TechniqueSteps": "Stand tall with feet hip-width apart.\nTake a big step forward with one leg.\nLower your back knee towards the floor.\nPush through the front heel to return to the start.\nRepeat on the other leg.",
+    "Tips": "Keep your torso upright.\nFront knee stays over the ankle.\nHold dumbbells to make it harder.",
+    "CommonMistakes": "Steps that are too short.\nFront knee caving in.\nLeaning far forward.",
+    "VideoPath": "Media/Exercises/lunge.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Plank",
+    "MuscleGroup": "Core",
+    "TechniqueSteps": "Rest on your forearms and toes, elbows under your shoulders.\nMake a straight line from head to heels.\nBrace your core and squeeze your glutes.\nHold the position while breathing normally.",
+    "Tips": "Look at the floor to keep your neck neutral.\nQuality matters more than time.\nStart with 20 to 30 seconds.",
+    "CommonMistakes": "Hips sagging down.\nHips raised too high.\nHolding your breath.",
+    "VideoPath": "Media/Exercises/plank.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Hip thrust",
+    "MuscleGroup": "Legs",
+    "TechniqueSteps": "Sit on the floor with your upper back against a bench.\nRoll a barbell over your hips.\nPlant your feet flat, about hip-width apart.\nDrive through your heels and lift your hips until your body is flat from shoulders to knees.\nLower your hips back down with control.",
+    "Tips": "Tuck your chin and look forward.\nSqueeze your glutes hard at the top.\nUse a pad on the bar for comfort.",
+    "CommonMistakes": "Arching the lower back at the top.\nFeet too far or too close.\nPushing through the toes.",
+    "VideoPath": "Media/Exercises/hip-thrust.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Biceps curl",
+    "MuscleGroup": "Arms",
+    "TechniqueSteps": "Stand with a dumbbell in each hand, palms facing forward.\nKeep your elbows close to your sides.\nCurl the weights up towards your shoulders.\nLower them slowly back down.",
+    "Tips": "Only your forearms should move.\nControl the lowering part.\nUse a weight you can lift without swinging.",
+    "CommonMistakes": "Swinging the body.\nElbows moving forward.\nNot lowering the arms fully.",
+    "VideoPath": "Media/Exercises/biceps-curl.mp4",
+    "IsCustom": false
+  },
+  {
+    "Name": "Glute bridge",
+    "MuscleGroup": "Legs",
+    "TechniqueSteps": "Lie on your back with knees bent and feet flat on the floor.\nPlace your arms by your sides.\nPush through your heels and lift your hips up.\nSqueeze your glutes at the top, then lower slowly.",
+    "Tips": "Keep your ribs down.\nPause for a second at the top.\nAdd a weight on your hips to progress.",
+    "CommonMistakes": "Overarching the back.\nPushing with the toes.\nRushing the reps.",
+    "VideoPath": "Media/Exercises/glute-bridge.mp4",
+    "IsCustom": false
+  }
+]

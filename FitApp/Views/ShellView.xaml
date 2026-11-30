@@ -1,0 +1,47 @@
+<!--
+    Main layout after login: sidebar on the left, selected page on the right.
+    The sidebar buttons are RadioButtons (one group), so the active page stays highlighted.
+-->
+<UserControl x:Class="FitApp.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Sidebar ===== -->
+        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,20">
+                <TextBlock DockPanel.Dock="Top" Text="{DynamicResource AppName}" FontSize="24" FontWeight="Bold"
+                           Foreground="{DynamicResource AccentBrush}" Margin="14,0,0,4" />
+                <TextBlock DockPanel.Dock="Top" Text="{Binding UserName}" Foreground="{DynamicResource SubtleTextBrush}"
+                           Margin="14,0,0,24" />
+
+                <Button DockPanel.Dock="Bottom" Content="{DynamicResource Nav_Logout}" Command="{Binding LogoutCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+
+                <StackPanel>
+                    <RadioButton Content="{DynamicResource Nav_Home}" Style="{StaticResource NavButton}" IsChecked="True"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Home" />
+                    <RadioButton Content="{DynamicResource Nav_Calendar}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Calendar" />
+                    <RadioButton Content="{DynamicResource Nav_Exercises}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Exercises" />
+                    <RadioButton Content="{DynamicResource Nav_Nutrition}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Nutrition" />
+                    <RadioButton Content="{DynamicResource Nav_Progress}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Progress" />
+                    <RadioButton Content="{DynamicResource Nav_Profile}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Profile" />
+                    <RadioButton Content="{DynamicResource Nav_Settings}" Style="{StaticResource NavButton}"
+                                 Command="{Binding NavigateCommand}" CommandParameter="Settings" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== Current page (drawn through the DataTemplates in App.xaml) ===== -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Focusable="False" Margin="32,28" />
+    </Grid>
+</UserControl>

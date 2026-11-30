@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- A Windows desktop (WPF) app on .NET 10 LTS -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FitApp</RootNamespace>
+    <AssemblyName>FitApp</AssemblyName>
+    <!-- Lets the project also be compiled on non-Windows machines (e.g. CI). It still only runs on Windows. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM helpers: [ObservableProperty], [RelayCommand], ObservableObject -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- Local SQLite database through Entity Framework Core -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Starting data, imported into the database on first launch -->
+    <None Update="Data\foods.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Data\exercises.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Videos and images are copied next to the .exe so MediaElement can play them -->
+    <None Update="Media\**\*.mp4" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
