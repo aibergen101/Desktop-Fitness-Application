@@ -102,6 +102,75 @@
     <!-- ===== Home ===== -->
     <sys:String x:Key="Home_Greeting">Hi, {0}</sys:String>
     <sys:String x:Key="Home_Subtitle">Ready to train today?</sys:String>
+    <sys:String x:Key="Home_TodaysWorkout">Today's plan</sys:String>
+    <sys:String x:Key="Home_PlannedToday">Planned for today: {0}</sys:String>
+    <sys:String x:Key="Home_NothingPlanned">Nothing planned for today. You can plan workouts in the Calendar.</sys:String>
+    <sys:String x:Key="Home_StartPlanned">Start today's workout</sys:String>
+    <sys:String x:Key="Home_SavedWorkouts">Saved workouts</sys:String>
+    <sys:String x:Key="Home_NoSavedWorkouts">No saved workouts yet. Start an empty workout and save its exercises as a workout.</sys:String>
+    <sys:String x:Key="Home_Start">Start</sys:String>
+    <sys:String x:Key="Home_Delete">Delete</sys:String>
+    <sys:String x:Key="Home_EmptyWorkout">Empty workout</sys:String>
+    <sys:String x:Key="Home_EmptyWorkoutHint">Choose any exercises from the library while you train.</sys:String>
+    <sys:String x:Key="Home_StartEmpty">Start empty workout</sys:String>
+    <sys:String x:Key="Home_CaloriesToday">Calories today</sys:String>
+    <sys:String x:Key="Home_WaterToday">Water today</sys:String>
+    <sys:String x:Key="Home_RecentWorkouts">Recent workouts</sys:String>
+    <sys:String x:Key="Home_NoWorkoutsYet">No workouts yet. Your finished workouts and their notes appear here.</sys:String>
+    <sys:String x:Key="Error_PickWorkout">Please pick a saved workout from the list.</sys:String>
+
+    <!-- ===== Workout session ===== -->
+    <sys:String x:Key="Workout_Finish">Finish workout</sys:String>
+    <sys:String x:Key="Workout_Discard">Discard</sys:String>
+    <sys:String x:Key="Workout_DiscardQuestion">Discard this workout? The logged sets and notes will not be saved.</sys:String>
+    <sys:String x:Key="Workout_HowTo">Log every set with its reps and weight. Leave the weight empty for bodyweight exercises. Empty rows are skipped.</sys:String>
+    <sys:String x:Key="Workout_Set">Set</sys:String>
+    <sys:String x:Key="Workout_Reps">Reps</sys:String>
+    <sys:String x:Key="Workout_Weight">Weight</sys:String>
+    <sys:String x:Key="Workout_AddSet">+ Add set</sys:String>
+    <sys:String x:Key="Workout_RemoveExercise">Remove</sys:String>
+    <sys:String x:Key="Workout_AddExercise">Add exercise</sys:String>
+    <sys:String x:Key="Workout_Notes">Notes</sys:String>
+    <sys:String x:Key="Workout_NotesHint">How did it feel? What do you want to change next time?</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplate">Save as a workout</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplateHint">Saves this list of exercises so you can pick it on the Home page. Using an existing name updates that workout.</sys:String>
+    <sys:String x:Key="Workout_TemplateName">Workout name</sys:String>
+    <sys:String x:Key="Workout_SaveTemplate">Save exercise list</sys:String>
+    <sys:String x:Key="Workout_TemplateSaved">Workout saved.</sys:String>
+    <!-- {0} minutes, {1} number of sets, {2} total volume, {3} kg or lbs -->
+    <sys:String x:Key="Workout_SummaryDetails">{0} min · {1} sets · {2:0} {3}</sys:String>
+    <!-- {0} exercise name, {1} set number -->
+    <sys:String x:Key="Error_Reps">{0}, set {1}: please enter reps as a whole number from 1 to 1000.</sys:String>
+    <sys:String x:Key="Error_SetWeight">{0}, set {1}: please enter a weight from 0 to 1000, or leave it empty.</sys:String>
+    <sys:String x:Key="Error_NoSets">Log at least one set before finishing the workout.</sys:String>
+    <sys:String x:Key="Error_TemplateName">Please enter a name for the workout.</sys:String>
+    <sys:String x:Key="Error_TemplateEmpty">Add at least one exercise first.</sys:String>
+
+    <!-- ===== Exercises ===== -->
+    <sys:String x:Key="Muscle_Chest">Chest</sys:String>
+    <sys:String x:Key="Muscle_Back">Back</sys:String>
+    <sys:String x:Key="Muscle_Legs">Legs</sys:String>
+    <sys:String x:Key="Muscle_Shoulders">Shoulders</sys:String>
+    <sys:String x:Key="Muscle_Arms">Arms</sys:String>
+    <sys:String x:Key="Muscle_Core">Core</sys:String>
+    <sys:String x:Key="Exercises_Search">Search exercises</sys:String>
+    <sys:String x:Key="Exercises_NoVideo">No video yet</sys:String>
+    <sys:String x:Key="Exercises_Technique">Technique</sys:String>
+    <sys:String x:Key="Exercises_Tips">Key tips</sys:String>
+    <sys:String x:Key="Exercises_Mistakes">Common mistakes</sys:String>
+    <sys:String x:Key="Exercises_CustomTag">· Custom</sys:String>
+    <sys:String x:Key="Exercises_Delete">Delete</sys:String>
+    <sys:String x:Key="Exercises_CantDelete">This exercise is used in a logged workout or a saved workout, so it can't be deleted.</sys:String>
+    <sys:String x:Key="Exercises_AddCustom">Add custom exercise</sys:String>
+    <sys:String x:Key="Exercises_CustomHint">Custom exercises have no video. Technique, tips and mistakes are optional: write one per line.</sys:String>
+    <sys:String x:Key="Exercises_Name">Name</sys:String>
+    <sys:String x:Key="Exercises_MuscleGroup">Muscle group</sys:String>
+    <sys:String x:Key="Exercises_StepsInput">Technique steps</sys:String>
+    <sys:String x:Key="Exercises_TipsInput">Key tips</sys:String>
+    <sys:String x:Key="Exercises_MistakesInput">Common mistakes</sys:String>
+    <sys:String x:Key="Exercises_Save">Save exercise</sys:String>
+    <sys:String x:Key="Error_ExerciseName">Please enter a name for the exercise.</sys:String>
+    <sys:String x:Key="Error_ExerciseExists">An exercise with this name already exists.</sys:String>
 
     <!-- ===== Nutrition ===== -->
     <sys:String x:Key="Nutrition_Today">Today</sys:String>

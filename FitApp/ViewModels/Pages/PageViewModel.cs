@@ -21,9 +21,6 @@ public abstract class PageViewModel : ObservableObject
 // The pages below are empty for now. Each one gets its own View and logic
 // later, following the build order in the specification.
 
-/// <summary>Exercise library with technique videos. (Build step 4)</summary>
-public class ExercisesViewModel() : PageViewModel("Nav_Exercises");
-
 /// <summary>Weight chart, muscle focus, workout and calorie history. (Build step 5)</summary>
 public class ProgressViewModel() : PageViewModel("Nav_Progress");
 

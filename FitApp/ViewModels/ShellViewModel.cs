@@ -8,13 +8,24 @@ namespace FitApp.ViewModels;
 /// <summary>
 /// The main layout after login: a sidebar with seven pages and the selected page next to it.
 /// Works like NavigationService, one level down: CurrentPage decides what is shown on the right.
+///
+/// It also keeps the running workout (if any). While a workout runs, the Home button shows it,
+/// so the user can open another page and come back without losing the timer or the logged sets.
 /// </summary>
 public partial class ShellViewModel : ObservableObject
 {
+    public ShellViewModel()
+    {
+        currentPage = new HomeViewModel(this);
+    }
+
     public string UserName { get; } = AppServices.Auth.CurrentUser?.Name ?? "";
 
     [ObservableProperty]
-    private ObservableObject currentPage = new HomeViewModel();
+    private ObservableObject currentPage;
+
+    /// <summary>The workout that is running right now, or null.</summary>
+    public WorkoutSessionViewModel? ActiveWorkout { get; private set; }
 
     /// <summary>Called by the sidebar buttons. The parameter is the page name, e.g. "Nutrition".</summary>
     [RelayCommand]
@@ -28,13 +39,28 @@ public partial class ShellViewModel : ObservableObject
             "Progress" => new ProgressViewModel(),
             "Profile" => new ProfileViewModel(),
             "Settings" => new SettingsViewModel(),
-            _ => new HomeViewModel()
+            _ => ActiveWorkout ?? (ObservableObject)new HomeViewModel(this) // Home, or the running workout
         };
+    }
+
+    /// <summary>Called by the Home page when the user starts a workout.</summary>
+    public void StartWorkout(WorkoutSessionViewModel workout)
+    {
+        ActiveWorkout = workout;
+        CurrentPage = workout;
+    }
+
+    /// <summary>Called by the workout when it is finished or discarded. Goes back to a fresh Home page.</summary>
+    public void EndWorkout()
+    {
+        ActiveWorkout = null;
+        CurrentPage = new HomeViewModel(this);
     }
 
     [RelayCommand]
     private void Logout()
     {
+        ActiveWorkout?.StopTimer(); // a running workout is not saved when logging out
         AppServices.Auth.Logout();
         AppServices.Navigation.NavigateTo(new LoginViewModel());
     }
