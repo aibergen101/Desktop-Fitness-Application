@@ -27,13 +27,21 @@ public partial class ShellViewModel : ObservableObject
     /// <summary>The workout that is running right now, or null.</summary>
     public WorkoutSessionViewModel? ActiveWorkout { get; private set; }
 
+    /// <summary>
+    /// The name of the page that is shown, e.g. "Calendar". The sidebar buttons bind to it,
+    /// so the right button is highlighted even when a page opens another page (Home → Calendar).
+    /// </summary>
+    [ObservableProperty]
+    private string currentPageName = "Home";
+
     /// <summary>Called by the sidebar buttons. The parameter is the page name, e.g. "Nutrition".</summary>
     [RelayCommand]
-    private void Navigate(string page)
+    public void Navigate(string page)
     {
+        CurrentPageName = page;
         CurrentPage = page switch
         {
-            "Calendar" => new CalendarViewModel(),
+            "Calendar" => new CalendarViewModel(this),
             "Exercises" => new ExercisesViewModel(),
             "Nutrition" => new NutritionViewModel(),
             "Progress" => new ProgressViewModel(),
@@ -43,11 +51,12 @@ public partial class ShellViewModel : ObservableObject
         };
     }
 
-    /// <summary>Called by the Home page when the user starts a workout.</summary>
+    /// <summary>Called by the Home page or the Calendar when the user starts a workout.</summary>
     public void StartWorkout(WorkoutSessionViewModel workout)
     {
         ActiveWorkout = workout;
         CurrentPage = workout;
+        CurrentPageName = "Home"; // the running workout lives behind the Home button
     }
 
     /// <summary>Called by the workout when it is finished or discarded. Goes back to a fresh Home page.</summary>
@@ -55,6 +64,7 @@ public partial class ShellViewModel : ObservableObject
     {
         ActiveWorkout = null;
         CurrentPage = new HomeViewModel(this);
+        CurrentPageName = "Home";
     }
 
     [RelayCommand]

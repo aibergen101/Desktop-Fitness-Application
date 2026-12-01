@@ -1,0 +1,241 @@
+<!--
+    Calendar page (DataContext = CalendarViewModel).
+
+    Layout:
+      ┌ Calendar ────────────────────────────────────────────────────┐
+      │ ‹  December 2026  ›   [Today]         │ Tuesday, 1 December   │
+      │ Mon Tue Wed Thu Fri Sat Sun           │ Planned: Push day     │
+      │  30   1   2   3 ...                   │ [Start] [Remove]      │
+      │  (42 day squares, 6 weeks)            │ Plan a workout        │
+      │                                       │ Workouts done + notes │
+      └ Legend: planned · done · missed ─────────────────────────────┘
+
+    The month grid is an ItemsControl whose items are laid out by a UniformGrid with 7 columns,
+    so the 42 CalendarDay items fill 6 rows of 7 days by themselves.
+    Each day is a Button; clicking it runs SelectDayCommand with that day as the parameter.
+-->
+<UserControl x:Class="FitApp.Views.Pages.CalendarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- One square of the month grid -->
+        <Style x:Key="DaySquare" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Square" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="Transparent"
+                                BorderThickness="2" CornerRadius="8" Padding="6,4">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Square" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                            </Trigger>
+                            <!-- The selected day gets an accent border -->
+                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                <Setter TargetName="Square" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </DataTrigger>
+                            <!-- Days of the previous / next month are faded -->
+                            <DataTrigger Binding="{Binding IsCurrentMonth}" Value="False">
+                                <Setter TargetName="Square" Property="Opacity" Value="0.35" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Small rounded mark inside a day square ("Push day", "✓ 1 workout", "Missed") -->
+        <Style x:Key="DayMark" TargetType="Border">
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="4,1" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource TitleText}" />
+        <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Calendar_Subtitle}" Style="{StaticResource SubtitleText}" Margin="0,4,0,20" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== 1. Month grid ===== -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" VerticalAlignment="Top">
+                <StackPanel>
+                    <!-- ‹ December 2026 ›  [Today] -->
+                    <DockPanel Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Calendar_Today}" Command="{Binding GoToTodayCommand}"
+                                Style="{StaticResource SmallButton}" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="‹" Command="{Binding PreviousMonthCommand}" Style="{StaticResource SmallButton}" />
+                            <TextBlock Text="{Binding MonthTitle}" Style="{StaticResource CardTitle}" Margin="12,0" VerticalAlignment="Center"
+                                       MinWidth="170" TextAlignment="Center" />
+                            <Button Content="›" Command="{Binding NextMonthCommand}" Style="{StaticResource SmallButton}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Mon Tue Wed ... -->
+                    <ItemsControl ItemsSource="{Binding WeekDayNames}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13"
+                                           FontWeight="SemiBold" Margin="9,0,0,4" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- The 42 day squares -->
+                    <ItemsControl ItemsSource="{Binding Days}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="7" Rows="6" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource DaySquare}" Height="82"
+                                        Command="{Binding DataContext.SelectDayCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <StackPanel>
+                                        <!-- Day number; today's number sits in an accent circle -->
+                                        <Border x:Name="Number" Width="24" Height="24" CornerRadius="12" HorizontalAlignment="Left">
+                                            <TextBlock x:Name="NumberText" Text="{Binding DayNumber}" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource TextBrush}" />
+                                        </Border>
+
+                                        <!-- Planned and not done yet -->
+                                        <Border Style="{StaticResource DayMark}" Background="{DynamicResource AccentBrush}"
+                                                Visibility="{Binding IsUpcoming, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{Binding PlanName}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{DynamicResource AccentTextBrush}" />
+                                        </Border>
+                                        <!-- Planned for a past day but not done -->
+                                        <Border Style="{StaticResource DayMark}" BorderBrush="{DynamicResource SubtleTextBrush}" BorderThickness="1"
+                                                Visibility="{Binding IsMissed, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{DynamicResource Calendar_StatusMissed}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{DynamicResource SubtleTextBrush}" />
+                                        </Border>
+                                        <!-- At least one workout done -->
+                                        <Border Style="{StaticResource DayMark}" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1"
+                                                Visibility="{Binding HasWorkouts, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="{Binding DoneText}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                       Foreground="{DynamicResource SuccessBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                        <Setter TargetName="Number" Property="Background" Value="{DynamicResource AccentBrush}" />
+                                        <Setter TargetName="NumberText" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Legend -->
+                    <StackPanel Orientation="Horizontal" Margin="3,12,0,0">
+                        <Border Width="12" Height="12" CornerRadius="3" Background="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="{DynamicResource Calendar_LegendPlanned}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="12" Margin="6,0,16,0" />
+                        <Border Width="12" Height="12" CornerRadius="3" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="1" />
+                        <TextBlock Text="{DynamicResource Calendar_LegendDone}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="12" Margin="6,0,16,0" />
+                        <Border Width="12" Height="12" CornerRadius="3" BorderBrush="{DynamicResource SubtleTextBrush}" BorderThickness="1" />
+                        <TextBlock Text="{DynamicResource Calendar_LegendMissed}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="12" Margin="6,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== 2. Day panel: everything about the selected day ===== -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel DataContext="{Binding SelectedDay}">
+                    <!-- The DataContext here is the selected CalendarDay; ViewModel properties are reached through the UserControl. -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding DataContext.SelectedDateText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                       Style="{StaticResource CardTitle}" TextWrapping="Wrap" />
+
+                            <!-- The planned workout -->
+                            <TextBlock Text="{DynamicResource Calendar_NothingPlanned}" Style="{StaticResource SubtitleText}" FontSize="13"
+                                       Visibility="{Binding HasNoPlan, Converter={StaticResource BoolToVisibility}}" />
+                            <StackPanel Visibility="{Binding HasPlan, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{DynamicResource Calendar_Planned}" Style="{StaticResource LabelText}" />
+                                <TextBlock Text="{Binding PlanName}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
+                                <TextBlock Text="{Binding PlanExercises}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13"
+                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                                <TextBlock Text="{Binding PlanStatus}" Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,4,0,0" />
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="{DynamicResource Calendar_Start}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
+                                            Command="{Binding DataContext.StartPlannedCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Visibility="{Binding CanStart, Converter={StaticResource BoolToVisibility}}" />
+                                    <Button Content="{DynamicResource Calendar_RemovePlan}" Style="{StaticResource SecondaryButton}"
+                                            Command="{Binding DataContext.RemovePlanCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Visibility="{Binding CanRemovePlan, Converter={StaticResource BoolToVisibility}}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Plan a saved workout (today and later days only) -->
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0"
+                            Visibility="{Binding CanPlan, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                            <TextBlock Text="{DynamicResource Calendar_PlanWorkout}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{DynamicResource Calendar_NoSavedWorkouts}" Style="{StaticResource SubtitleText}" FontSize="13"
+                                       Visibility="{Binding HasNoTemplates, Converter={StaticResource BoolToVisibility}}" />
+                            <ListBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" DisplayMemberPath="Name"
+                                     Style="{StaticResource SimpleList}" MaxHeight="140"
+                                     Visibility="{Binding HasTemplates, Converter={StaticResource BoolToVisibility}}" />
+                            <Button Content="{DynamicResource Calendar_Plan}" Command="{Binding PlanWorkoutCommand}"
+                                    IsEnabled="{Binding HasTemplates}" Style="{StaticResource PrimaryButton}"
+                                    HorizontalAlignment="Left" Margin="0,12,0,0" />
+                            <TextBlock Text="{DynamicResource Calendar_OnePlanHint}" Style="{StaticResource SubtitleText}" FontSize="12" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Errors (no workout picked, a workout is already running, ...) -->
+                    <TextBlock Text="{Binding DataContext.PlanError, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               Style="{StaticResource ErrorText}" />
+
+                    <!-- Workouts done on this day, with their notes (not shown for future days) -->
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0"
+                            Visibility="{Binding IsTodayOrPast, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Calendar_WorkoutsDone}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{DynamicResource Calendar_NothingDone}" Style="{StaticResource SubtitleText}" FontSize="13"
+                                       Visibility="{Binding ShowNothingDone, Converter={StaticResource BoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding Workouts}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding DateText}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                                                <TextBlock Text="{Binding Details}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13" />
+                                                <TextBlock Text="{Binding Exercises}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13"
+                                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                                                <!-- The notes the user wrote for this workout -->
+                                                <TextBlock Text="{Binding Notes}" Foreground="{DynamicResource TextBrush}" FontSize="13" FontStyle="Italic"
+                                                           TextWrapping="Wrap" Margin="0,4,0,0"
+                                                           Visibility="{Binding HasNotes, Converter={StaticResource BoolToVisibility}}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -106,6 +106,7 @@
     <sys:String x:Key="Home_PlannedToday">Planned for today: {0}</sys:String>
     <sys:String x:Key="Home_NothingPlanned">Nothing planned for today. You can plan workouts in the Calendar.</sys:String>
     <sys:String x:Key="Home_StartPlanned">Start today's workout</sys:String>
+    <sys:String x:Key="Home_OpenCalendar">Open the Calendar</sys:String>
     <sys:String x:Key="Home_SavedWorkouts">Saved workouts</sys:String>
     <sys:String x:Key="Home_NoSavedWorkouts">No saved workouts yet. Start an empty workout and save its exercises as a workout.</sys:String>
     <sys:String x:Key="Home_Start">Start</sys:String>
@@ -252,6 +253,31 @@
     <!-- {0} target kcal -->
     <sys:String x:Key="Progress_NoCalories">No food logged in this period yet · target {0:N0} kcal</sys:String>
     <sys:String x:Key="Error_LogWeight">Please enter a weight between 20 and 400 kg (44 and 880 lbs).</sys:String>
+
+    <!-- ===== Calendar ===== -->
+    <sys:String x:Key="Calendar_Subtitle">Plan your workouts and look back at the ones you did.</sys:String>
+    <sys:String x:Key="Calendar_Today">Today</sys:String>
+    <sys:String x:Key="Calendar_LegendPlanned">Planned</sys:String>
+    <sys:String x:Key="Calendar_LegendDone">Done</sys:String>
+    <sys:String x:Key="Calendar_LegendMissed">Missed</sys:String>
+    <sys:String x:Key="Calendar_OneWorkout">✓ 1 workout</sys:String>
+    <!-- {0} number of workouts done that day -->
+    <sys:String x:Key="Calendar_ManyWorkouts">✓ {0} workouts</sys:String>
+    <sys:String x:Key="Calendar_NothingPlanned">Nothing planned for this day.</sys:String>
+    <sys:String x:Key="Calendar_Planned">Planned workout</sys:String>
+    <sys:String x:Key="Calendar_StatusDone">✓ Done</sys:String>
+    <sys:String x:Key="Calendar_StatusUpcoming">Not done yet</sys:String>
+    <sys:String x:Key="Calendar_StatusMissed">Missed</sys:String>
+    <sys:String x:Key="Calendar_Start">Start workout</sys:String>
+    <sys:String x:Key="Calendar_RemovePlan">Remove plan</sys:String>
+    <sys:String x:Key="Calendar_PlanWorkout">Plan a workout</sys:String>
+    <sys:String x:Key="Calendar_NoSavedWorkouts">No saved workouts yet. Start an empty workout on the Home page and use "Save as a workout" to plan it here.</sys:String>
+    <sys:String x:Key="Calendar_Plan">Plan for this day</sys:String>
+    <sys:String x:Key="Calendar_OnePlanHint">One workout per day. Planning again replaces the plan.</sys:String>
+    <sys:String x:Key="Calendar_WorkoutsDone">Workouts done</sys:String>
+    <sys:String x:Key="Calendar_NothingDone">No workouts on this day.</sys:String>
+    <sys:String x:Key="Error_CannotPlan">This day can't be planned any more: it is in the past or its workout is already done.</sys:String>
+    <sys:String x:Key="Error_WorkoutRunning">A workout is already running. Finish it first (Home).</sys:String>
 
     <!-- ===== Settings ===== -->
     <sys:String x:Key="Settings_Theme">Theme</sys:String>

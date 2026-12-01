@@ -51,14 +51,29 @@ After login, `ShellViewModel` does the same for the sidebar pages with its `Curr
   (`Media/Exercises/*.mp4`, placeholder until the clips are added), steps, tips and common mistakes.
   Users can add custom exercises (no video) and delete them while they are unused.
 
+## Calendar
+
+The Calendar page (`CalendarViewModel`) is a custom month grid: an `ItemsControl` with a 7-column
+`UniformGrid` that holds 42 `CalendarDay` squares (6 weeks, Monday first). The standard WPF `Calendar`
+is not used because it is hard to style and can't show text inside a day.
+
+- Each day shows its **planned** workout (accent color), a **✓** when a workout was done, or **Missed**
+  when a past plan was never done. Days of the previous and next month are faded; today's number is circled.
+- Click a day to see it in the panel on the right:
+  - **Today and later**: plan a saved workout (one plan per day; planning again replaces it), or remove the plan.
+  - **Today**: start the planned workout. Home's "Start today's workout" button uses the same plan.
+  - **Today and earlier**: the workouts that were done, with their duration, sets, volume and notes.
+- A finished session stores the `PlannedWorkoutId` it was started from, which is how a plan counts as done.
+- Home shows "Open the Calendar" when nothing is planned for today.
+
 ## Build order
 
 1. ✅ Project skeleton: database models, seed data, navigation, themes
 2. ✅ Welcome screen, onboarding, registration and login
 3. ✅ Nutrition page and calculator
 4. ✅ Exercise library and workout session with notes
-5. Progress charts
-6. Calendar
+5. ✅ Progress charts
+6. ✅ Calendar
 7. Profile and settings: units and languages
 
 ## Nutrition calculation
