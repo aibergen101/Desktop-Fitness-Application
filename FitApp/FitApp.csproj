@@ -11,6 +11,9 @@
     <AssemblyName>FitApp</AssemblyName>
     <!-- Lets the project also be compiled on non-Windows machines (e.g. CI). It still only runs on Windows. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- LiveCharts2 uses SkiaSharp's WPF control, which is packaged for .NET Framework but works fine on .NET 10.
+         This hides the "may not be fully compatible" (NU1701) warning it causes. -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

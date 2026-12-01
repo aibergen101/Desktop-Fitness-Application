@@ -108,7 +108,7 @@ public partial class ProgressViewModel : PageViewModel
         ];
 
         // X axis: dates. LiveCharts stores a date as a number (its Ticks), so the labeler turns it back into a date.
-        var xAxis = ChartStyle.Axis(value => new DateTime((long)Math.Max(0, value)).ToString("d MMM"), showGrid: false);
+        var xAxis = ChartStyle.Axis(value => new DateTime((long)Math.Clamp(value, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks)).ToString("d MMM"), showGrid: false);
         xAxis.UnitWidth = TimeSpan.FromDays(1).Ticks;
         xAxis.MinStep = TimeSpan.FromDays(1).Ticks;
         WeightXAxes = [xAxis];
