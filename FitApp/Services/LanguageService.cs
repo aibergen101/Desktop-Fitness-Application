@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows;
 using FitApp.Models;
 
@@ -17,6 +18,18 @@ public class LanguageService
     /// <summary>Arabic is written right-to-left, so the whole layout is mirrored.</summary>
     public FlowDirection FlowDirection =>
         CurrentLanguage == AppLanguage.Arabic ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+
+    /// <summary>
+    /// The culture of the current language, used to write month and day names
+    /// (e.g. "December" / "Aralık"), so they match the app language and not the Windows language.
+    /// </summary>
+    public CultureInfo Culture => CurrentLanguage switch
+    {
+        AppLanguage.Arabic => new CultureInfo("ar-EG"), // an Arabic culture that uses the Gregorian calendar
+        AppLanguage.Turkish => new CultureInfo("tr-TR"),
+        AppLanguage.French => new CultureInfo("fr-FR"),
+        _ => new CultureInfo("en-GB")
+    };
 
     public void Apply(AppLanguage language)
     {

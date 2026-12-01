@@ -36,6 +36,7 @@
 
             <!-- Sidebar pages -->
             <DataTemplate DataType="{x:Type pages:HomeViewModel}"><pageViews:HomeView /></DataTemplate>
+            <DataTemplate DataType="{x:Type pages:CalendarViewModel}"><pageViews:CalendarView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:ExercisesViewModel}"><pageViews:ExercisesView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:NutritionViewModel}"><pageViews:NutritionView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:ProgressViewModel}"><pageViews:ProgressView /></DataTemplate>

@@ -66,6 +66,13 @@ public partial class HomeViewModel : PageViewModel
         StartWorkout(template.Name, ExercisesOf(template), PlannedToday!.Id);
     }
 
+    /// <summary>Shown instead of the start button when nothing is planned for today.</summary>
+    public bool HasNothingPlanned => PlannedToday == null;
+
+    /// <summary>Opens the Calendar page, where the user plans workouts.</summary>
+    [RelayCommand]
+    private void OpenCalendar() => shell.Navigate("Calendar");
+
     /// <summary>The saved workouts, for the "Pick a saved workout" list.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasTemplates), nameof(HasNoTemplates))]
@@ -112,8 +119,8 @@ public partial class HomeViewModel : PageViewModel
     private void StartWorkout(string title, IEnumerable<Exercise> exercises, int? plannedWorkoutId) =>
         shell.StartWorkout(new WorkoutSessionViewModel(title, exercises, plannedWorkoutId, shell.EndWorkout));
 
-    /// <summary>The exercises of a saved workout, in the order the user put them.</summary>
-    private static IEnumerable<Exercise> ExercisesOf(WorkoutTemplate template) =>
+    /// <summary>The exercises of a saved workout, in the order the user put them. Also used by the Calendar.</summary>
+    public static IEnumerable<Exercise> ExercisesOf(WorkoutTemplate template) =>
         template.Exercises.OrderBy(e => e.Order).Where(e => e.Exercise != null).Select(e => e.Exercise!);
 
     // ==================== 3. Summary cards ====================

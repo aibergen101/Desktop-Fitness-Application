@@ -1,6 +1,8 @@
 <!--
     Main layout after login: sidebar on the left, selected page on the right.
     The sidebar buttons are RadioButtons (one group), so the active page stays highlighted.
+    Each button's IsChecked follows ShellViewModel.CurrentPageName, so the highlight is also right
+    when a page opens another page itself (e.g. Home's "Open Calendar" button).
 -->
 <UserControl x:Class="FitApp.Views.ShellView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -23,19 +25,26 @@
                         Style="{StaticResource SecondaryButton}" />
 
                 <StackPanel>
-                    <RadioButton Content="{DynamicResource Nav_Home}" Style="{StaticResource NavButton}" IsChecked="True"
+                    <RadioButton Content="{DynamicResource Nav_Home}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Home}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Home" />
                     <RadioButton Content="{DynamicResource Nav_Calendar}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Calendar}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Calendar" />
                     <RadioButton Content="{DynamicResource Nav_Exercises}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Exercises}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Exercises" />
                     <RadioButton Content="{DynamicResource Nav_Nutrition}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Nutrition}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Nutrition" />
                     <RadioButton Content="{DynamicResource Nav_Progress}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Progress}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Progress" />
                     <RadioButton Content="{DynamicResource Nav_Profile}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Profile}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Profile" />
                     <RadioButton Content="{DynamicResource Nav_Settings}" Style="{StaticResource NavButton}"
+                                 IsChecked="{Binding CurrentPageName, Mode=OneWay, Converter={StaticResource EnumEquals}, ConverterParameter=Settings}"
                                  Command="{Binding NavigateCommand}" CommandParameter="Settings" />
                 </StackPanel>
             </DockPanel>

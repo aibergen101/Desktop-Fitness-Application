@@ -118,7 +118,7 @@ public class WorkoutService
 
     /// <summary>
     /// The workout planned for today in the calendar, if it hasn't been done yet. Null otherwise.
-    /// (The calendar page itself comes in build step 6.)
+    /// Used by the "Start today's workout" button on the Home page.
     /// </summary>
     public PlannedWorkout? GetPlannedWorkoutForToday()
     {
@@ -131,6 +131,65 @@ public class WorkoutService
             .Where(p => p.Date == today)
             .Where(p => !db.WorkoutSessions.Any(s => s.PlannedWorkoutId == p.Id)) // not done yet
             .FirstOrDefault();
+    }
+
+    /// <summary>
+    /// All planned workouts between two dates (from included, to excluded), with their saved workout
+    /// and its exercises. The Calendar loads one month at a time with this.
+    /// </summary>
+    public List<PlannedWorkout> GetPlannedWorkouts(DateTime from, DateTime to)
+    {
+        using var db = new AppDbContext();
+        return db.PlannedWorkouts
+            .Include(p => p.WorkoutTemplate)
+            .ThenInclude(t => t!.Exercises.OrderBy(e => e.Order))
+            .ThenInclude(e => e.Exercise)
+            .Where(p => p.Date >= from && p.Date < to)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Plans a saved workout on a day. The calendar keeps one plan per day:
+    /// if the day already has a plan that is not done yet, its workout is replaced.
+    /// Returns false (and saves nothing) when the day is in the past or its plan is already done.
+    /// </summary>
+    public bool PlanWorkout(DateTime date, int templateId)
+    {
+        date = date.Date; // only the day counts, not the time
+        if (date < DateTime.Today) return false;
+
+        using var db = new AppDbContext();
+        var existing = db.PlannedWorkouts.FirstOrDefault(p => p.Date == date);
+
+        if (existing == null)
+        {
+            db.PlannedWorkouts.Add(new PlannedWorkout { Date = date, WorkoutTemplateId = templateId });
+        }
+        else
+        {
+            bool isDone = db.WorkoutSessions.Any(s => s.PlannedWorkoutId == existing.Id);
+            if (isDone) return false;
+            existing.WorkoutTemplateId = templateId;
+        }
+
+        db.SaveChanges();
+        return true;
+    }
+
+    /// <summary>
+    /// Removes a planned workout from the calendar. A plan that is already done stays,
+    /// because the finished session points to it. Returns false in that case.
+    /// </summary>
+    public bool RemovePlannedWorkout(int plannedWorkoutId)
+    {
+        using var db = new AppDbContext();
+        var planned = db.PlannedWorkouts.Find(plannedWorkoutId);
+        if (planned == null) return false;
+        if (db.WorkoutSessions.Any(s => s.PlannedWorkoutId == plannedWorkoutId)) return false;
+
+        db.PlannedWorkouts.Remove(planned);
+        db.SaveChanges();
+        return true;
     }
 
     // ===== Workout sessions =====
@@ -152,6 +211,21 @@ public class WorkoutService
             .ThenInclude(set => set.Exercise)
             .OrderByDescending(s => s.StartedAt)
             .Take(count)
+            .ToList();
+    }
+
+    /// <summary>
+    /// The finished workouts between two dates (from included, to excluded), oldest first,
+    /// with their sets and exercises. The Calendar shows them on the day they were done.
+    /// </summary>
+    public List<WorkoutSession> GetSessions(DateTime from, DateTime to)
+    {
+        using var db = new AppDbContext();
+        return db.WorkoutSessions
+            .Include(s => s.Sets)
+            .ThenInclude(set => set.Exercise)
+            .Where(s => s.StartedAt >= from && s.StartedAt < to)
+            .OrderBy(s => s.StartedAt)
             .ToList();
     }
 }

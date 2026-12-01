@@ -29,8 +29,13 @@
                 <!-- 1. Today's planned workout (planned in the Calendar) -->
                 <Border Grid.Column="0" Style="{StaticResource Card}">
                     <DockPanel>
-                        <Button DockPanel.Dock="Bottom" Content="{DynamicResource Home_StartPlanned}" Command="{Binding StartPlannedCommand}"
-                                IsEnabled="{Binding HasPlannedToday}" Style="{StaticResource PrimaryButton}" Margin="0,12,0,0" />
+                        <!-- Start today's plan, or (when nothing is planned) open the Calendar to plan one -->
+                        <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                            <Button Content="{DynamicResource Home_StartPlanned}" Command="{Binding StartPlannedCommand}"
+                                    Visibility="{Binding HasPlannedToday, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource PrimaryButton}" />
+                            <Button Content="{DynamicResource Home_OpenCalendar}" Command="{Binding OpenCalendarCommand}"
+                                    Visibility="{Binding HasNothingPlanned, Converter={StaticResource BoolToVisibility}}" Style="{StaticResource SecondaryButton}" />
+                        </Grid>
                         <StackPanel>
                             <TextBlock Text="{DynamicResource Home_TodaysWorkout}" Style="{StaticResource CardTitle}" />
                             <TextBlock Text="{Binding PlannedTodayText}" Style="{StaticResource SubtitleText}" FontSize="14" />

@@ -21,8 +21,5 @@ public abstract class PageViewModel : ObservableObject
 // The pages below are empty for now. Each one gets its own View and logic
 // later, following the build order in the specification.
 
-/// <summary>Month grid with planned and completed workouts. (Build step 6)</summary>
-public class CalendarViewModel() : PageViewModel("Nav_Calendar");
-
 /// <summary>Photo, body parameters, BMI, change password. (Build step 7)</summary>
 public class ProfileViewModel() : PageViewModel("Nav_Profile");
