@@ -24,12 +24,13 @@ FitApp/
 │                 SettingsService, UnitConverter, NutritionCalculator (formulas),
 │                 NutritionService (food log, water, meal plans),
 │                 WorkoutService (exercises, saved workouts, sessions),
-│                 ProgressService (weigh-ins, workouts and calories for the charts), AppServices (shared instances)
+│                 ProgressService (weigh-ins, workouts and calories for the charts),
+│                 ProfileService (profile edits, photo), AppServices (shared instances)
 ├── ViewModels/   one ViewModel per screen; Pages/ holds the seven sidebar pages
 ├── Views/        the XAML for each screen; Pages/ holds the sidebar pages
 ├── Converters/   small XAML helpers (e.g. show a panel only on its onboarding step)
 ├── Themes/       Dark.xaml (default), Light.xaml, Performance.xaml + shared Styles.xaml
-├── Languages/    en.xaml (ar, tr, fr come at the end of the project)
+├── Languages/    en.xaml, ar.xaml, tr.xaml, fr.xaml (the same keys in every file)
 └── Media/        welcome and exercise videos (.mp4), see Media/README.md
 ```
 
@@ -74,7 +75,7 @@ is not used because it is hard to style and can't show text inside a day.
 4. ✅ Exercise library and workout session with notes
 5. ✅ Progress charts
 6. ✅ Calendar
-7. Profile and settings: units and languages
+7. ✅ Profile and settings: units and languages
 
 ## Nutrition calculation
 
@@ -106,3 +107,30 @@ The Progress page (`ProgressViewModel`) draws its charts with [LiveCharts2](http
 
 The last three follow the "Last 7 days / Last 30 days" switch. The chart colors are read from the current theme
 (`ChartStyle`), so they match Dark, Light and Performance.
+
+## Profile
+
+The Profile page (`ProfileViewModel`) shows everything from onboarding, all editable: photo, name, sex, age,
+height, current and target weight, goal, experience, activity level and workout preference.
+
+- **Your numbers** shows the BMI (with its category) and the daily targets. They are recalculated while you type,
+  with the same `NutritionCalculator` the Nutrition page uses, so you see the effect before saving.
+- **Save changes** writes the profile. Nothing else needs updating: Nutrition, Home and Progress calculate their
+  targets from the profile each time they open. A changed current weight is also saved as today's weigh-in,
+  exactly like "Today's weight" on the Progress page, so the two always agree.
+- **Change password** checks the current password, then stores a new salted PBKDF2 hash.
+- Numbers are shown in the units chosen in Settings. A box you don't touch keeps its exact stored value,
+  so switching to lbs and saving never makes the weight drift by rounding.
+
+## Settings and languages
+
+Every choice on the Settings page is applied and saved straight away:
+
+- **Theme**: Dark, Light or Performance (`ThemeService` swaps the color dictionary).
+- **Units**: kg/lbs and cm/in. The database always stores kg and cm; pages only convert what they show.
+- **Language**: English, Arabic, Turkish or French. `LanguageService` swaps the text dictionary
+  (`Languages/xx.xaml`), and for Arabic it sets `FlowDirection="RightToLeft"` on the window, which mirrors
+  every page. Charts, videos and the profile photo stay left-to-right so they aren't drawn mirrored.
+  Dates (month and day names) follow the app language too.
+
+The built-in foods and exercises come from `foods.json` and `exercises.json` and stay in English.

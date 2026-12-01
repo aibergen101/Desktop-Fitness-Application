@@ -15,4 +15,5 @@ public static class AppServices
     public static NutritionService Nutrition { get; } = new();
     public static WorkoutService Workouts { get; } = new();
     public static ProgressService Progress { get; } = new();
+    public static ProfileService Profile { get; } = new();
 }

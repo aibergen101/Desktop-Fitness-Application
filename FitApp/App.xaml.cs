@@ -23,7 +23,11 @@ public partial class App : Application
 
         AppServices.Navigation.NavigateTo(new WelcomeViewModel());
 
-        var window = new MainWindow { DataContext = AppServices.Navigation };
+        var window = new MainWindow
+        {
+            DataContext = AppServices.Navigation,
+            FlowDirection = AppServices.Language.FlowDirection // right-to-left for Arabic
+        };
         window.Show();
     }
 }

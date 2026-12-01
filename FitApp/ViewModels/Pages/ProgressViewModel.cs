@@ -94,7 +94,7 @@ public partial class ProgressViewModel : PageViewModel
                 GeometryStroke = ChartStyle.Accent(),
                 GeometryFill = new SolidColorPaint(ChartStyle.Theme("SurfaceBrush")),
                 LineSmoothness = 0,                  // straight lines between the points
-                YToolTipLabelFormatter = p => $"{p.Model?.DateTime:d MMM}: {p.Coordinate.PrimaryValue:0.0} {WeightUnitText}"
+                YToolTipLabelFormatter = p => $"{p.Model?.DateTime.ToString("d MMM", AppServices.Language.Culture)}: {p.Coordinate.PrimaryValue:0.0} {WeightUnitText}"
             },
             new LineSeries<DateTimePoint>
             {
@@ -108,7 +108,7 @@ public partial class ProgressViewModel : PageViewModel
         ];
 
         // X axis: dates. LiveCharts stores a date as a number (its Ticks), so the labeler turns it back into a date.
-        var xAxis = ChartStyle.Axis(value => new DateTime((long)Math.Clamp(value, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks)).ToString("d MMM"), showGrid: false);
+        var xAxis = ChartStyle.Axis(value => new DateTime((long)Math.Clamp(value, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks)).ToString("d MMM", AppServices.Language.Culture), showGrid: false);
         xAxis.UnitWidth = TimeSpan.FromDays(1).Ticks;
         xAxis.MinStep = TimeSpan.FromDays(1).Ticks;
         WeightXAxes = [xAxis];
@@ -286,7 +286,7 @@ public partial class ProgressViewModel : PageViewModel
             int i = (int)Math.Round(value);
             if (i < 0 || i >= days.Count) return "";
             // Count from the last bar (today), so today always gets a label.
-            return (days.Count - 1 - i) % every == 0 ? days[i].Day.ToString(every == 1 ? "ddd d" : "d MMM") : "";
+            return (days.Count - 1 - i) % every == 0 ? days[i].Day.ToString(every == 1 ? "ddd d" : "d MMM", AppServices.Language.Culture) : "";
         }, showGrid: false);
         xAxis.MinStep = 1;
         CalorieXAxes = [xAxis];

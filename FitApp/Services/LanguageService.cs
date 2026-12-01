@@ -7,9 +7,9 @@ namespace FitApp.Services;
 /// <summary>
 /// Loads the text of the app in the chosen language.
 ///
-/// Every piece of text lives in Languages/en.xaml (and later ar/tr/fr.xaml) under a key.
+/// Every piece of text lives in Languages/en.xaml, ar.xaml, tr.xaml and fr.xaml under the same keys.
 /// Views show it with {DynamicResource Key}; code uses LanguageService.Get("Key").
-/// For now only English exists. The other languages are added at the end of the project.
+/// Swapping the dictionary updates every {DynamicResource} on screen at once, like the themes do.
 /// </summary>
 public class LanguageService
 {
@@ -48,7 +48,7 @@ public class LanguageService
         }
         catch (System.IO.IOException)
         {
-            // The translation file doesn't exist yet, so fall back to English.
+            // The translation file is missing, so fall back to English.
             newStrings = new ResourceDictionary { Source = new Uri("Languages/en.xaml", UriKind.Relative) };
             language = AppLanguage.English;
         }
@@ -61,6 +61,11 @@ public class LanguageService
             dictionaries.Add(newStrings);
 
         CurrentLanguage = language;
+
+        // Arabic: mirror the whole window. Every control inside inherits the direction from it.
+        // (At startup the window doesn't exist yet; App.xaml.cs sets it when it creates the window.)
+        if (Application.Current.MainWindow != null)
+            Application.Current.MainWindow.FlowDirection = FlowDirection;
     }
 
     /// <summary>Returns the text for a key in the current language (or the key itself if it is missing).</summary>

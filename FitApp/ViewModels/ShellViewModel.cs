@@ -19,7 +19,12 @@ public partial class ShellViewModel : ObservableObject
         currentPage = new HomeViewModel(this);
     }
 
-    public string UserName { get; } = AppServices.Auth.CurrentUser?.Name ?? "";
+    /// <summary>The user's name under the logo. Observable, because the Profile page can change it.</summary>
+    [ObservableProperty]
+    private string userName = AppServices.Auth.CurrentUser?.Name ?? "";
+
+    /// <summary>Called by the Profile page after saving, so the sidebar shows the new name.</summary>
+    public void RefreshUserName() => UserName = AppServices.Auth.CurrentUser?.Name ?? "";
 
     [ObservableProperty]
     private ObservableObject currentPage;
@@ -45,8 +50,8 @@ public partial class ShellViewModel : ObservableObject
             "Exercises" => new ExercisesViewModel(),
             "Nutrition" => new NutritionViewModel(),
             "Progress" => new ProgressViewModel(),
-            "Profile" => new ProfileViewModel(),
-            "Settings" => new SettingsViewModel(),
+            "Profile" => new ProfileViewModel(this),
+            "Settings" => new SettingsViewModel(this),
             _ => ActiveWorkout ?? (ObservableObject)new HomeViewModel(this) // Home, or the running workout
         };
     }

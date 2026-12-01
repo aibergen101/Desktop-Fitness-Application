@@ -42,9 +42,8 @@
             <DataTemplate DataType="{x:Type pages:ProgressViewModel}"><pageViews:ProgressView /></DataTemplate>
             <!-- The running workout, opened from Home -->
             <DataTemplate DataType="{x:Type pages:WorkoutSessionViewModel}"><pageViews:WorkoutSessionView /></DataTemplate>
+            <DataTemplate DataType="{x:Type pages:ProfileViewModel}"><pageViews:ProfileView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pageViews:SettingsView /></DataTemplate>
-            <!-- Any other page without its own View yet (matched through the base class) -->
-            <DataTemplate DataType="{x:Type pages:PageViewModel}"><pageViews:PlaceholderView /></DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

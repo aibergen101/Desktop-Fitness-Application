@@ -65,6 +65,31 @@ public class AuthService
 
     public void Logout() => CurrentUser = null;
 
+    /// <summary>
+    /// Changes the password of the logged-in user (Profile page).
+    /// The current password must be correct, otherwise nothing changes and false is returned.
+    /// A new random salt is made, so the new hash has nothing in common with the old one.
+    /// </summary>
+    public bool ChangePassword(string currentPassword, string newPassword)
+    {
+        using var db = new AppDbContext();
+        var user = db.UserProfiles.FirstOrDefault();
+        if (user == null || !VerifyPassword(currentPassword, user.PasswordHash, user.PasswordSalt))
+            return false;
+
+        var (hash, salt) = HashPassword(newPassword);
+        user.PasswordHash = hash;
+        user.PasswordSalt = salt;
+        db.SaveChanges();
+
+        if (CurrentUser != null)
+        {
+            CurrentUser.PasswordHash = hash;
+            CurrentUser.PasswordSalt = salt;
+        }
+        return true;
+    }
+
     /// <summary>Creates a new random salt and returns (hash, salt), both as Base64 text.</summary>
     public static (string Hash, string Salt) HashPassword(string password)
     {

@@ -70,7 +70,7 @@ public partial class NutritionViewModel : PageViewModel
     /// <summary>"Today", or the date, e.g. "Mon, 30 Nov 2026".</summary>
     public string DateText => SelectedDate == DateTime.Today
         ? LanguageService.Get("Nutrition_Today")
-        : SelectedDate.ToString("ddd, d MMM yyyy");
+        : SelectedDate.ToString("ddd, d MMM yyyy", AppServices.Language.Culture);
 
     /// <summary>Breakfast, lunch, dinner and snacks, each with its list of foods.</summary>
     [ObservableProperty]

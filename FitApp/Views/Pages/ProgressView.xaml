@@ -11,6 +11,8 @@
 
     The charts come from LiveCharts2 (the "lvc" prefix). Each chart binds its Series and Axes
     to properties of the ViewModel, so all the logic stays in ProgressViewModel.
+    The charts keep FlowDirection="LeftToRight" even in Arabic: they draw their own text, which
+    would otherwise be mirrored, and time axes read left to right in Arabic apps too.
 -->
 <UserControl x:Class="FitApp.Views.Pages.ProgressView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -33,7 +35,7 @@
                     <StackPanel>
                         <TextBlock Text="{DynamicResource Progress_Weight}" Style="{StaticResource CardTitle}" />
                         <TextBlock Text="{Binding WeightSummary}" Style="{StaticResource SubtitleText}" FontSize="14" />
-                        <lvc:CartesianChart Height="260" Margin="0,8,0,0"
+                        <lvc:CartesianChart FlowDirection="LeftToRight" Height="260" Margin="0,8,0,0"
                                             Series="{Binding WeightSeries}" XAxes="{Binding WeightXAxes}" YAxes="{Binding WeightYAxes}"
                                             LegendPosition="Top" LegendTextPaint="{Binding LegendTextPaint}"
                                             TooltipPosition="Top" TooltipTextPaint="{Binding TooltipTextPaint}"
@@ -85,7 +87,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <!-- The donut. Its legend is the table on the right, which also shows the numbers. -->
-                            <lvc:PieChart Grid.Column="0" Height="220" Series="{Binding MuscleSeries}" LegendPosition="Hidden"
+                            <lvc:PieChart FlowDirection="LeftToRight" Grid.Column="0" Height="220" Series="{Binding MuscleSeries}" LegendPosition="Hidden"
                                           TooltipPosition="Center" TooltipTextPaint="{Binding TooltipTextPaint}"
                                           TooltipBackgroundPaint="{Binding TooltipBackgroundPaint}" />
                             <ItemsControl Grid.Column="1" ItemsSource="{Binding MuscleShares}" VerticalAlignment="Center" Margin="12,0,0,0">
@@ -160,7 +162,7 @@
                 <StackPanel>
                     <TextBlock Text="{DynamicResource Progress_CalorieHistory}" Style="{StaticResource CardTitle}" />
                     <TextBlock Text="{Binding CalorieSummary}" Style="{StaticResource SubtitleText}" FontSize="14" />
-                    <lvc:CartesianChart Height="260" Margin="0,8,0,0"
+                    <lvc:CartesianChart FlowDirection="LeftToRight" Height="260" Margin="0,8,0,0"
                                         Series="{Binding CalorieSeries}" XAxes="{Binding CalorieXAxes}" YAxes="{Binding CalorieYAxes}"
                                         LegendPosition="Top" LegendTextPaint="{Binding LegendTextPaint}"
                                         TooltipPosition="Top" TooltipTextPaint="{Binding TooltipTextPaint}"

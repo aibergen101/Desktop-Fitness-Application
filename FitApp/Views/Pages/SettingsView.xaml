@@ -1,13 +1,66 @@
-<!-- Settings page. Only the theme picker for now; units and language come in build step 7. -->
+<!--
+    Settings page (DataContext = SettingsViewModel): theme, units and language.
+    Every choice is applied and saved as soon as it is clicked.
+-->
 <UserControl x:Class="FitApp.Views.Pages.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel MaxWidth="560" HorizontalAlignment="Left">
-        <TextBlock Text="{Binding Title}" Style="{StaticResource TitleText}" Margin="0,0,0,24" />
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="0,0,12,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MaxWidth="520" />
+                <ColumnDefinition Width="24" />
+                <ColumnDefinition Width="*" MaxWidth="520" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-        <TextBlock Text="{DynamicResource Settings_Theme}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
-        <!-- Selecting a card changes SelectedTheme, which applies and saves the theme immediately -->
-        <ListBox ItemsSource="{Binding ThemeOptions}" SelectedValuePath="Value"
-                 SelectedValue="{Binding SelectedTheme}" Style="{StaticResource ChoiceList}" />
-    </StackPanel>
+            <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Title}" Style="{StaticResource TitleText}" />
+                <TextBlock Text="{DynamicResource Settings_Subtitle}" Style="{StaticResource SubtitleText}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <!-- ===== Left: theme ===== -->
+            <StackPanel Grid.Row="1" Grid.Column="0">
+                <TextBlock Text="{DynamicResource Settings_Theme}" Style="{StaticResource CardTitle}" Margin="0,0,0,12" />
+                <!-- Selecting a card changes SelectedTheme, which applies and saves the theme immediately -->
+                <ListBox ItemsSource="{Binding ThemeOptions}" SelectedValuePath="Value"
+                         SelectedValue="{Binding SelectedTheme}" Style="{StaticResource ChoiceList}" />
+            </StackPanel>
+
+            <!-- ===== Right: units and language ===== -->
+            <StackPanel Grid.Row="1" Grid.Column="2">
+                <TextBlock Text="{DynamicResource Settings_Units}" Style="{StaticResource CardTitle}" Margin="0,0,0,12" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                    <StackPanel>
+                        <!-- Each pair of RadioButtons is one toggle. EnumEquals turns "checked" into the enum value. -->
+                        <TextBlock Text="{DynamicResource Settings_WeightUnit}" Style="{StaticResource LabelText}" Margin="0,0,0,6" />
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton GroupName="WeightUnit" Content="{DynamicResource Settings_Kg}" Style="{StaticResource TogglePill}"
+                                         IsChecked="{Binding SelectedWeightUnit, Converter={StaticResource EnumEquals}, ConverterParameter=Kg}" />
+                            <RadioButton GroupName="WeightUnit" Content="{DynamicResource Settings_Lbs}" Style="{StaticResource TogglePill}"
+                                         IsChecked="{Binding SelectedWeightUnit, Converter={StaticResource EnumEquals}, ConverterParameter=Lbs}" />
+                        </StackPanel>
+
+                        <TextBlock Text="{DynamicResource Settings_HeightUnit}" Style="{StaticResource LabelText}" Margin="0,16,0,6" />
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton GroupName="HeightUnit" Content="{DynamicResource Settings_Cm}" Style="{StaticResource TogglePill}"
+                                         IsChecked="{Binding SelectedHeightUnit, Converter={StaticResource EnumEquals}, ConverterParameter=Cm}" />
+                            <RadioButton GroupName="HeightUnit" Content="{DynamicResource Settings_In}" Style="{StaticResource TogglePill}"
+                                         IsChecked="{Binding SelectedHeightUnit, Converter={StaticResource EnumEquals}, ConverterParameter=In}" />
+                        </StackPanel>
+
+                        <TextBlock Text="{DynamicResource Settings_UnitsHint}" Style="{StaticResource SubtitleText}" FontSize="12" Margin="0,14,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{DynamicResource Settings_Language}" Style="{StaticResource CardTitle}" Margin="0,0,0,12" />
+                <!-- Selecting a language applies it at once and reopens this page in that language -->
+                <ListBox ItemsSource="{Binding LanguageOptions}" SelectedValuePath="Value"
+                         SelectedValue="{Binding SelectedLanguage}" Style="{StaticResource ChoiceList}" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
 </UserControl>

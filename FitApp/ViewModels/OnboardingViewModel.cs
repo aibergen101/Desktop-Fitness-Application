@@ -1,8 +1,6 @@
 using System.Globalization;
-using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using FitApp.Data;
 using FitApp.Models;
 using FitApp.Services;
 using Microsoft.Win32;
@@ -224,7 +222,7 @@ public partial class OnboardingViewModel : ObservableObject
             Experience = SelectedExperience!.Value,
             ActivityLevel = SelectedActivity!.Value,
             WantsGeneratedPlan = WantsGeneratedPlan!.Value,
-            PhotoPath = CopyPhotoToAppData(PhotoPath),
+            PhotoPath = ProfileService.CopyPhotoToAppData(PhotoPath),
         };
 
         AppServices.Auth.Register(user, Password);
@@ -238,18 +236,6 @@ public partial class OnboardingViewModel : ObservableObject
         AppServices.Navigation.NavigateTo(new ShellViewModel());
     }
 
-    /// <summary>Copies the chosen photo into %LocalAppData%\FitApp so it still works if the original is moved.</summary>
-    private static string? CopyPhotoToAppData(string? sourcePath)
-    {
-        if (string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath))
-            return null;
-
-        string destination = Path.Combine(AppDbContext.DataFolder, "profile" + Path.GetExtension(sourcePath));
-        File.Copy(sourcePath, destination, overwrite: true);
-        return destination;
-    }
-
     /// <summary>Builds an option whose title and description come from the language file ("Key" and "Key_Desc").</summary>
-    private static ChoiceOption Option(object value, string key) =>
-        new(value, LanguageService.Get(key), LanguageService.Get(key + "_Desc"));
+    private static ChoiceOption Option(object value, string key) => ChoiceOption.FromKey(value, key);
 }
