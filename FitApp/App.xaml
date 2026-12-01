@@ -23,6 +23,7 @@
             <conv:StepToVisibilityConverter x:Key="StepToVisibility" />
             <conv:InverseBoolConverter x:Key="InverseBool" />
             <conv:HasTextToBoolConverter x:Key="HasTextToBool" />
+            <conv:EnumEqualsConverter x:Key="EnumEquals" />
 
             <!--
                 ViewModel → View mapping. This is the heart of the navigation:
@@ -35,6 +36,7 @@
 
             <!-- Sidebar pages -->
             <DataTemplate DataType="{x:Type pages:HomeViewModel}"><pageViews:HomeView /></DataTemplate>
+            <DataTemplate DataType="{x:Type pages:NutritionViewModel}"><pageViews:NutritionView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pageViews:SettingsView /></DataTemplate>
             <!-- Any other page without its own View yet (matched through the base class) -->
             <DataTemplate DataType="{x:Type pages:PageViewModel}"><pageViews:PlaceholderView /></DataTemplate>
