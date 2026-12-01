@@ -325,4 +325,5 @@
     <sys:String x:Key="Settings_In">in</sys:String>
     <sys:String x:Key="Settings_UnitsHint">تُحفظ بياناتك دائمًا بالكيلوغرام والسنتيمتر، لذا فإن تغيير الوحدات لا يغيّر أرقامك أبدًا. تستخدم الصفحات الوحدة الجديدة في المرة القادمة التي تفتحها فيها.</sys:String>
     <sys:String x:Key="Settings_Language">اللغة</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">يتغيّر التطبيق بالكامل فورًا. تُعرض العربية من اليمين إلى اليسار.</sys:String>
 </ResourceDictionary>

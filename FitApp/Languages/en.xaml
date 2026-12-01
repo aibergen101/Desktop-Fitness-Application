@@ -324,4 +324,5 @@
     <sys:String x:Key="Settings_In">in</sys:String>
     <sys:String x:Key="Settings_UnitsHint">Your data is always stored in kg and cm, so switching units never changes your numbers. Pages use the new unit the next time you open them.</sys:String>
     <sys:String x:Key="Settings_Language">Language</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">The whole app switches at once. Arabic is shown right-to-left.</sys:String>
 </ResourceDictionary>

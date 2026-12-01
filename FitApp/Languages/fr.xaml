@@ -324,4 +324,5 @@
     <sys:String x:Key="Settings_In">in</sys:String>
     <sys:String x:Key="Settings_UnitsHint">Tes données sont toujours stockées en kg et en cm : changer d'unité ne modifie jamais tes chiffres. Les pages utilisent la nouvelle unité la prochaine fois que tu les ouvres.</sys:String>
     <sys:String x:Key="Settings_Language">Langue</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">Toute l'application change aussitôt. L'arabe s'affiche de droite à gauche.</sys:String>
 </ResourceDictionary>

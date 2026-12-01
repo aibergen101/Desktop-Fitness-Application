@@ -77,23 +77,15 @@ public partial class SettingsViewModel : PageViewModel
 
     // ==================== Language ====================
 
-    /// <summary>
-    /// Each language is written in its own language, so a user who can't read the current one
-    /// can still find theirs. These names are the same in every language file on purpose.
-    /// </summary>
-    public List<ChoiceOption> LanguageOptions { get; } =
-    [
-        new(AppLanguage.English, "English", "English"),
-        new(AppLanguage.Arabic, "العربية", "Arabic · من اليمين إلى اليسار"),
-        new(AppLanguage.Turkish, "Türkçe", "Turkish"),
-        new(AppLanguage.French, "Français", "French"),
-    ];
-
     [ObservableProperty]
     private AppLanguage selectedLanguage;
 
+    /// <summary>Runs when one of the four language buttons is clicked.</summary>
     partial void OnSelectedLanguageChanged(AppLanguage value)
     {
+        // Already showing this language (e.g. the page was just rebuilt): nothing to do.
+        if (value == AppServices.Language.CurrentLanguage) return;
+
         AppServices.Language.Apply(value);
         settings.Language = value;
         AppServices.Settings.Save(settings);

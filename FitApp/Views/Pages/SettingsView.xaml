@@ -57,9 +57,24 @@
                 </Border>
 
                 <TextBlock Text="{DynamicResource Settings_Language}" Style="{StaticResource CardTitle}" Margin="0,0,0,12" />
-                <!-- Selecting a language applies it at once and reopens this page in that language -->
-                <ListBox ItemsSource="{Binding LanguageOptions}" SelectedValuePath="Value"
-                         SelectedValue="{Binding SelectedLanguage}" Style="{StaticResource ChoiceList}" />
+                <!--
+                    Language toggle. These are RadioButtons, not a ListBox, on purpose: a RadioButton changes
+                    only when the mouse button is released. A ListBox selects on mouse-down and keeps following
+                    the mouse while the button is held, so when Arabic mirrored the window under the cursor,
+                    the list picked another language and Arabic was undone straight away.
+                    Each name is written in its own language, so it can be found from any language.
+                -->
+                <WrapPanel>
+                    <RadioButton GroupName="Language" Content="English" Style="{StaticResource TogglePill}" Margin="0,0,8,8"
+                                 IsChecked="{Binding SelectedLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=English}" />
+                    <RadioButton GroupName="Language" Content="العربية" Style="{StaticResource TogglePill}" Margin="0,0,8,8"
+                                 IsChecked="{Binding SelectedLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=Arabic}" />
+                    <RadioButton GroupName="Language" Content="Türkçe" Style="{StaticResource TogglePill}" Margin="0,0,8,8"
+                                 IsChecked="{Binding SelectedLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=Turkish}" />
+                    <RadioButton GroupName="Language" Content="Français" Style="{StaticResource TogglePill}" Margin="0,0,8,8"
+                                 IsChecked="{Binding SelectedLanguage, Converter={StaticResource EnumEquals}, ConverterParameter=French}" />
+                </WrapPanel>
+                <TextBlock Text="{DynamicResource Settings_LanguageHint}" Style="{StaticResource SubtitleText}" FontSize="12" Margin="0,6,0,0" />
             </StackPanel>
         </Grid>
     </ScrollViewer>
