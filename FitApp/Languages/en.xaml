@@ -1,0 +1,114 @@
+<!--
+    English text for the whole app. Every other language file (ar.xaml, tr.xaml, fr.xaml)
+    must have exactly the same keys. "{0}" is replaced with a value in code (e.g. the user's name).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ===== General ===== -->
+    <sys:String x:Key="AppName">FitApp</sys:String>
+    <sys:String x:Key="Common_Next">Next</sys:String>
+    <sys:String x:Key="Common_Back">Back</sys:String>
+    <sys:String x:Key="Common_Password">Password</sys:String>
+    <sys:String x:Key="Common_ComingSoon">This page is coming soon.</sys:String>
+    <sys:String x:Key="Disclaimer">The numbers in FitApp are estimates and not medical advice.</sys:String>
+
+    <!-- ===== Welcome screen ===== -->
+    <sys:String x:Key="Welcome_Slogan">Train hard. Get better. Every day.</sys:String>
+    <sys:String x:Key="Welcome_Start">Start</sys:String>
+    <sys:String x:Key="Welcome_Login">Log in</sys:String>
+    <sys:String x:Key="Welcome_AccountExists">An account already exists on this computer. Log in to continue.</sys:String>
+
+    <!-- ===== Login ===== -->
+    <sys:String x:Key="Login_Greeting">Welcome back, {0}</sys:String>
+    <sys:String x:Key="Login_Subtitle">Enter your password to open your data.</sys:String>
+    <sys:String x:Key="Login_WrongPassword">Wrong password. Please try again.</sys:String>
+
+    <!-- ===== Onboarding ===== -->
+    <sys:String x:Key="Onboarding_Progress">Step {0} of {1}</sys:String>
+    <sys:String x:Key="Onboarding_PickOne">Please choose one option.</sys:String>
+    <sys:String x:Key="Onboarding_Finish">Create account</sys:String>
+    <sys:String x:Key="Onboarding_GoalQuestion">What is your main goal?</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle">Build muscle</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle_Desc">Gain muscle size with a small calorie surplus.</sys:String>
+    <sys:String x:Key="Goal_GetStronger">Get stronger</sys:String>
+    <sys:String x:Key="Goal_GetStronger_Desc">Lift heavier on the basic exercises.</sys:String>
+    <sys:String x:Key="Goal_LoseWeight">Lose weight</sys:String>
+    <sys:String x:Key="Goal_LoseWeight_Desc">Lose fat with a calorie deficit.</sys:String>
+    <sys:String x:Key="Goal_Recomposition">Recomposition</sys:String>
+    <sys:String x:Key="Goal_Recomposition_Desc">Lose fat and gain muscle at the same time.</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight">Maintain weight</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight_Desc">Keep your current weight.</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet">Fix my diet</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet_Desc">Eat better and track what you eat.</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals">Plan my meals</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals_Desc">Plan and reuse days of meals.</sys:String>
+    <sys:String x:Key="Onboarding_ExperienceQuestion">How much training experience do you have?</sys:String>
+    <sys:String x:Key="Experience_Beginner">Beginner</sys:String>
+    <sys:String x:Key="Experience_Beginner_Desc">Less than 6 months.</sys:String>
+    <sys:String x:Key="Experience_Intermediate">Intermediate</sys:String>
+    <sys:String x:Key="Experience_Intermediate_Desc">6 months to 2 years.</sys:String>
+    <sys:String x:Key="Experience_Advanced">Advanced</sys:String>
+    <sys:String x:Key="Experience_Advanced_Desc">More than 2 years.</sys:String>
+    <sys:String x:Key="Onboarding_ActivityQuestion">How active are you in daily life?</sys:String>
+    <sys:String x:Key="Activity_Sedentary">Sedentary</sys:String>
+    <sys:String x:Key="Activity_Sedentary_Desc">Desk job, little or no exercise.</sys:String>
+    <sys:String x:Key="Activity_Light">Light</sys:String>
+    <sys:String x:Key="Activity_Light_Desc">Light exercise 1 to 3 days a week.</sys:String>
+    <sys:String x:Key="Activity_Moderate">Moderate</sys:String>
+    <sys:String x:Key="Activity_Moderate_Desc">Exercise 3 to 5 days a week.</sys:String>
+    <sys:String x:Key="Activity_Active">Active</sys:String>
+    <sys:String x:Key="Activity_Active_Desc">Hard exercise 6 to 7 days a week.</sys:String>
+    <sys:String x:Key="Activity_VeryActive">Very active</sys:String>
+    <sys:String x:Key="Activity_VeryActive_Desc">Physical job or training twice a day.</sys:String>
+    <sys:String x:Key="Onboarding_BodyQuestion">Tell us about your body</sys:String>
+    <sys:String x:Key="Onboarding_BodyHint">We use this to calculate your daily calories and macros.</sys:String>
+    <sys:String x:Key="Body_Sex">Sex</sys:String>
+    <sys:String x:Key="Body_Male">Male</sys:String>
+    <sys:String x:Key="Body_Female">Female</sys:String>
+    <sys:String x:Key="Body_Age">Age</sys:String>
+    <sys:String x:Key="Body_Height">Height</sys:String>
+    <sys:String x:Key="Body_Weight">Current weight</sys:String>
+    <sys:String x:Key="Body_TargetWeight">Target weight</sys:String>
+    <sys:String x:Key="Error_Age">Please enter an age between 13 and 100.</sys:String>
+    <sys:String x:Key="Error_Height">Please enter a valid height (100 to 250 cm).</sys:String>
+    <sys:String x:Key="Error_Weight">Please enter valid weights (30 to 300 kg).</sys:String>
+    <sys:String x:Key="Onboarding_PreferenceQuestion">How do you want to train?</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts">I'll build my own workouts</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts_Desc">Pick the exercises yourself.</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan">Make a plan for me</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan_Desc">FitApp will suggest a plan (coming in a later version).</sys:String>
+    <sys:String x:Key="Onboarding_RegisterTitle">Create your account</sys:String>
+    <sys:String x:Key="Onboarding_RegisterHint">Your data stays on this computer. The password keeps it private from other people who use this PC.</sys:String>
+    <sys:String x:Key="Register_Name">Your name</sys:String>
+    <sys:String x:Key="Register_ConfirmPassword">Confirm password</sys:String>
+    <sys:String x:Key="Register_Photo">Profile photo (optional)</sys:String>
+    <sys:String x:Key="Register_ChoosePhoto">Choose photo</sys:String>
+    <sys:String x:Key="Error_Name">Please enter your name.</sys:String>
+    <sys:String x:Key="Error_PasswordShort">The password must be at least 6 characters.</sys:String>
+    <sys:String x:Key="Error_PasswordMismatch">The passwords don't match.</sys:String>
+
+    <!-- ===== Sidebar ===== -->
+    <sys:String x:Key="Nav_Home">Home</sys:String>
+    <sys:String x:Key="Nav_Calendar">Calendar</sys:String>
+    <sys:String x:Key="Nav_Exercises">Exercises</sys:String>
+    <sys:String x:Key="Nav_Nutrition">Nutrition</sys:String>
+    <sys:String x:Key="Nav_Progress">Progress</sys:String>
+    <sys:String x:Key="Nav_Profile">Profile</sys:String>
+    <sys:String x:Key="Nav_Settings">Settings</sys:String>
+    <sys:String x:Key="Nav_Logout">Log out</sys:String>
+
+    <!-- ===== Home ===== -->
+    <sys:String x:Key="Home_Greeting">Hi, {0}</sys:String>
+    <sys:String x:Key="Home_Subtitle">Ready to train today?</sys:String>
+
+    <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings_Theme">Theme</sys:String>
+    <sys:String x:Key="Theme_Dark">Dark</sys:String>
+    <sys:String x:Key="Theme_Dark_Desc">The default theme. Easy on the eyes.</sys:String>
+    <sys:String x:Key="Theme_Light">Light</sys:String>
+    <sys:String x:Key="Theme_Light_Desc">Bright and clean, good for daytime.</sys:String>
+    <sys:String x:Key="Theme_Performance">Performance</sys:String>
+    <sys:String x:Key="Theme_Performance_Desc">Black with a neon accent, gym style.</sys:String>
+</ResourceDictionary>

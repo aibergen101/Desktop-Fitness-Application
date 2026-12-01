@@ -1,0 +1,148 @@
+<!--
+    Onboarding: one question per screen.
+    All six step panels are in the same grid cell; only the one matching CurrentStep is visible
+    (StepToVisibilityConverter with the step number as ConverterParameter).
+-->
+<UserControl x:Class="FitApp.Views.OnboardingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Width="560" Margin="0,32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- "Step 2 of 6" -->
+            <RowDefinition Height="*" />     <!-- current question -->
+            <RowDefinition Height="Auto" />  <!-- error message -->
+            <RowDefinition Height="Auto" />  <!-- Back / Next -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding ProgressText}" Style="{StaticResource SubtitleText}" Margin="0,0,0,12" />
+
+        <!-- ===== Step 0: main goal ===== -->
+        <DockPanel Grid.Row="1" Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=0}">
+            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Onboarding_GoalQuestion}" Style="{StaticResource TitleText}" Margin="0,0,0,16" />
+            <ListBox ItemsSource="{Binding GoalOptions}" SelectedValuePath="Value"
+                     SelectedValue="{Binding SelectedGoal}" Style="{StaticResource ChoiceList}" />
+        </DockPanel>
+
+        <!-- ===== Step 1: training experience ===== -->
+        <DockPanel Grid.Row="1" Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=1}">
+            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Onboarding_ExperienceQuestion}" Style="{StaticResource TitleText}" Margin="0,0,0,16" />
+            <ListBox ItemsSource="{Binding ExperienceOptions}" SelectedValuePath="Value"
+                     SelectedValue="{Binding SelectedExperience}" Style="{StaticResource ChoiceList}" />
+        </DockPanel>
+
+        <!-- ===== Step 2: activity level ===== -->
+        <DockPanel Grid.Row="1" Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=2}">
+            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Onboarding_ActivityQuestion}" Style="{StaticResource TitleText}" Margin="0,0,0,16" />
+            <ListBox ItemsSource="{Binding ActivityOptions}" SelectedValuePath="Value"
+                     SelectedValue="{Binding SelectedActivity}" Style="{StaticResource ChoiceList}" />
+        </DockPanel>
+
+        <!-- ===== Step 3: body parameters ===== -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=3}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Onboarding_BodyQuestion}" Style="{StaticResource TitleText}" />
+                <TextBlock Text="{DynamicResource Onboarding_BodyHint}" Style="{StaticResource SubtitleText}" Margin="0,4,0,4" />
+
+                <TextBlock Text="{DynamicResource Body_Sex}" Style="{StaticResource LabelText}" />
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton GroupName="Sex" Content="{DynamicResource Body_Male}" Style="{StaticResource TogglePill}"
+                                 IsChecked="{Binding IsMale}" />
+                    <RadioButton GroupName="Sex" Content="{DynamicResource Body_Female}" Style="{StaticResource TogglePill}"
+                                 IsChecked="{Binding IsMale, Converter={StaticResource InverseBool}}" />
+                </StackPanel>
+
+                <TextBlock Text="{DynamicResource Body_Age}" Style="{StaticResource LabelText}" />
+                <TextBox Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" Width="120" HorizontalAlignment="Left" />
+
+                <!-- Height with a cm / in toggle -->
+                <TextBlock Style="{StaticResource LabelText}">
+                    <Run Text="{DynamicResource Body_Height}" /> (<Run Text="{Binding HeightUnitLabel, Mode=OneWay}" />)
+                </TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Text="{Binding HeightText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" Width="120" Margin="0,0,12,0" />
+                    <RadioButton GroupName="HeightUnit" Content="cm" Style="{StaticResource TogglePill}" VerticalAlignment="Center"
+                                 IsChecked="{Binding UseInches, Converter={StaticResource InverseBool}}" />
+                    <RadioButton GroupName="HeightUnit" Content="in" Style="{StaticResource TogglePill}" VerticalAlignment="Center"
+                                 IsChecked="{Binding UseInches}" />
+                </StackPanel>
+
+                <!-- Current and target weight with a kg / lbs toggle -->
+                <TextBlock Style="{StaticResource LabelText}">
+                    <Run Text="{DynamicResource Body_Weight}" /> (<Run Text="{Binding WeightUnitLabel, Mode=OneWay}" />)
+                </TextBlock>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Text="{Binding WeightText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" Width="120" Margin="0,0,12,0" />
+                    <RadioButton GroupName="WeightUnit" Content="kg" Style="{StaticResource TogglePill}" VerticalAlignment="Center"
+                                 IsChecked="{Binding UseLbs, Converter={StaticResource InverseBool}}" />
+                    <RadioButton GroupName="WeightUnit" Content="lbs" Style="{StaticResource TogglePill}" VerticalAlignment="Center"
+                                 IsChecked="{Binding UseLbs}" />
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource LabelText}">
+                    <Run Text="{DynamicResource Body_TargetWeight}" /> (<Run Text="{Binding WeightUnitLabel, Mode=OneWay}" />)
+                </TextBlock>
+                <TextBox Text="{Binding TargetWeightText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" Width="120" HorizontalAlignment="Left" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===== Step 4: workout preference ===== -->
+        <DockPanel Grid.Row="1" Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=4}">
+            <TextBlock DockPanel.Dock="Top" Text="{DynamicResource Onboarding_PreferenceQuestion}" Style="{StaticResource TitleText}" Margin="0,0,0,16" />
+            <ListBox ItemsSource="{Binding WorkoutPreferenceOptions}" SelectedValuePath="Value"
+                     SelectedValue="{Binding WantsGeneratedPlan}" Style="{StaticResource ChoiceList}" />
+        </DockPanel>
+
+        <!-- ===== Step 5: registration ===== -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding CurrentStep, Converter={StaticResource StepToVisibility}, ConverterParameter=5}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Onboarding_RegisterTitle}" Style="{StaticResource TitleText}" />
+                <TextBlock Text="{DynamicResource Onboarding_RegisterHint}" Style="{StaticResource SubtitleText}" Margin="0,4,0,4" />
+
+                <TextBlock Text="{DynamicResource Register_Name}" Style="{StaticResource LabelText}" />
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" />
+
+                <TextBlock Text="{DynamicResource Common_Password}" Style="{StaticResource LabelText}" />
+                <PasswordBox x:Name="PasswordInput" Style="{StaticResource PasswordInput}" PasswordChanged="PasswordInput_PasswordChanged" />
+
+                <TextBlock Text="{DynamicResource Register_ConfirmPassword}" Style="{StaticResource LabelText}" />
+                <PasswordBox x:Name="ConfirmInput" Style="{StaticResource PasswordInput}" PasswordChanged="ConfirmInput_PasswordChanged" />
+
+                <!-- Optional profile photo: a round preview and a button to pick a file -->
+                <TextBlock Text="{DynamicResource Register_Photo}" Style="{StaticResource LabelText}" />
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="64" Height="64" Margin="0,0,16,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <!-- Empty grey circle by default (set in the style, so the trigger below can replace it) -->
+                                <Setter Property="Fill" Value="{DynamicResource SurfaceAltBrush}" />
+                                <Style.Triggers>
+                                    <!-- Only fill the circle with the photo once one is chosen -->
+                                    <DataTrigger Binding="{Binding PhotoPath, Converter={StaticResource HasTextToBool}}" Value="True">
+                                        <Setter Property="Fill">
+                                            <Setter.Value>
+                                                <ImageBrush ImageSource="{Binding PhotoPath}" Stretch="UniformToFill" />
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <Button Content="{DynamicResource Register_ChoosePhoto}" Command="{Binding ChoosePhotoCommand}"
+                            Style="{StaticResource SecondaryButton}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}" />
+
+        <DockPanel Grid.Row="3" Margin="0,16,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Content="{DynamicResource Common_Back}" Command="{Binding BackCommand}"
+                    Style="{StaticResource SecondaryButton}" MinWidth="120" />
+            <Button DockPanel.Dock="Right" Content="{Binding NextButtonText}" Command="{Binding NextCommand}"
+                    Style="{StaticResource PrimaryButton}" MinWidth="160" />
+        </DockPanel>
+    </Grid>
+</UserControl>

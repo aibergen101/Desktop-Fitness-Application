@@ -1,0 +1,44 @@
+<!-- Welcome screen: looping background video, slogan, Start / Log in. -->
+<UserControl x:Class="FitApp.Views.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <!-- Fallback background, visible until a welcome video is added to Media/ -->
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1B2A49" Offset="0" />
+                    <GradientStop Color="#0B0D12" Offset="1" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Background video. Muted and looped from code-behind, so it behaves like a GIF. -->
+        <MediaElement x:Name="BackgroundVideo" Stretch="UniformToFill" IsMuted="True"
+                      LoadedBehavior="Manual" MediaEnded="BackgroundVideo_MediaEnded" />
+
+        <!-- Dark layer on top of the video so the text stays readable -->
+        <Rectangle Fill="Black" Opacity="0.55" />
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560">
+            <TextBlock Text="{DynamicResource AppName}" FontSize="56" FontWeight="Bold"
+                       Foreground="White" HorizontalAlignment="Center" />
+            <TextBlock Text="{DynamicResource Welcome_Slogan}" FontSize="22" Foreground="White"
+                       TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,36" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="{DynamicResource Welcome_Start}" Command="{Binding StartCommand}"
+                        IsEnabled="{Binding CanStart}" Style="{StaticResource PrimaryButton}"
+                        MinWidth="150" Margin="0,0,12,0" />
+                <Button Content="{DynamicResource Welcome_Login}" Command="{Binding LoginCommand}"
+                        IsEnabled="{Binding HasAccount}" Style="{StaticResource SecondaryButton}"
+                        Foreground="White" BorderBrush="White" MinWidth="150" />
+            </StackPanel>
+
+            <!-- Only one account per computer: explain why Start is disabled -->
+            <TextBlock Text="{DynamicResource Welcome_AccountExists}" Foreground="#CCFFFFFF"
+                       HorizontalAlignment="Center" Margin="0,16,0,0"
+                       Visibility="{Binding HasAccount, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+    </Grid>
+</UserControl>
