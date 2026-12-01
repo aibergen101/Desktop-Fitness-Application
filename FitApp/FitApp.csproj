@@ -11,6 +11,9 @@
     <AssemblyName>FitApp</AssemblyName>
     <!-- Lets the project also be compiled on non-Windows machines (e.g. CI). It still only runs on Windows. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- LiveCharts2 uses SkiaSharp's WPF control, which is packaged for .NET Framework but works fine on .NET 10.
+         This hides the "may not be fully compatible" (NU1701) warning it causes. -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,6 +21,8 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- Local SQLite database through Entity Framework Core -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <!-- Charts on the Progress page (weight line, muscle focus pie, calorie bars). Works offline. -->
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.5" />
   </ItemGroup>
 
   <ItemGroup>

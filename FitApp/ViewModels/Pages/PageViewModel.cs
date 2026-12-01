@@ -21,9 +21,6 @@ public abstract class PageViewModel : ObservableObject
 // The pages below are empty for now. Each one gets its own View and logic
 // later, following the build order in the specification.
 
-/// <summary>Weight chart, muscle focus, workout and calorie history. (Build step 5)</summary>
-public class ProgressViewModel() : PageViewModel("Nav_Progress");
-
 /// <summary>Month grid with planned and completed workouts. (Build step 6)</summary>
 public class CalendarViewModel() : PageViewModel("Nav_Calendar");
 

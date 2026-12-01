@@ -221,6 +221,38 @@
     <sys:String x:Key="Error_PlanEmptyDay">This day has no foods yet, so there is nothing to save.</sys:String>
     <sys:String x:Key="Error_PickPlan">Please pick a meal plan from the list.</sys:String>
 
+    <!-- ===== Progress ===== -->
+    <sys:String x:Key="Progress_Subtitle">How your weight, training and eating have changed.</sys:String>
+    <sys:String x:Key="Progress_Weight">Weight</sys:String>
+    <sys:String x:Key="Progress_TargetWeight">Target weight</sys:String>
+    <!-- {0} current weight, {1} target weight, {2} difference, {3} kg or lbs -->
+    <sys:String x:Key="Progress_WeightSummary">Now {0:0.0} {3} · target {1:0.0} {3} · {2:0.0} {3} to go</sys:String>
+    <sys:String x:Key="Progress_LogWeight">Today's weight</sys:String>
+    <sys:String x:Key="Progress_SaveWeight">Save</sys:String>
+    <sys:String x:Key="Progress_LogWeightHint">One weigh-in per day. Saving again today replaces today's value. Your nutrition targets update with it.</sys:String>
+    <sys:String x:Key="Progress_Last7">Last 7 days</sys:String>
+    <sys:String x:Key="Progress_Last30">Last 30 days</sys:String>
+    <sys:String x:Key="Progress_MuscleFocus">Muscle focus</sys:String>
+    <sys:String x:Key="Progress_MuscleFocusHint">Which muscle groups got the most sets.</sys:String>
+    <sys:String x:Key="Progress_NoSets">No sets logged in this period yet.</sys:String>
+    <sys:String x:Key="Progress_Sets">sets</sys:String>
+    <!-- {0} number of sets, {1} share in % -->
+    <sys:String x:Key="Progress_MuscleDetails">{0} sets · {1:0} %</sys:String>
+    <sys:String x:Key="Progress_WorkoutHistory">Workout history</sys:String>
+    <sys:String x:Key="Progress_Workouts">Workouts</sys:String>
+    <sys:String x:Key="Progress_TotalTime">Total time</sys:String>
+    <sys:String x:Key="Progress_AverageTime">Average workout</sys:String>
+    <sys:String x:Key="Progress_TotalVolume">Total volume</sys:String>
+    <sys:String x:Key="Progress_NoWorkouts">No workouts in this period yet.</sys:String>
+    <sys:String x:Key="Progress_CalorieHistory">Calorie history</sys:String>
+    <sys:String x:Key="Progress_Eaten">Eaten</sys:String>
+    <sys:String x:Key="Progress_CalorieTarget">Daily target</sys:String>
+    <!-- {0} average kcal, {1} days with food logged, {2} days in the period, {3} target kcal -->
+    <sys:String x:Key="Progress_CalorieSummary">Average {0:N0} kcal on the {1} of {2} days with food logged · target {3:N0} kcal</sys:String>
+    <!-- {0} target kcal -->
+    <sys:String x:Key="Progress_NoCalories">No food logged in this period yet · target {0:N0} kcal</sys:String>
+    <sys:String x:Key="Error_LogWeight">Please enter a weight between 20 and 400 kg (44 and 880 lbs).</sys:String>
+
     <!-- ===== Settings ===== -->
     <sys:String x:Key="Settings_Theme">Theme</sys:String>
     <sys:String x:Key="Theme_Dark">Dark</sys:String>

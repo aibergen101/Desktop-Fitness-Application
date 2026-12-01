@@ -23,7 +23,8 @@ FitApp/
 ├── Services/     AuthService (PBKDF2), NavigationService, ThemeService, LanguageService,
 │                 SettingsService, UnitConverter, NutritionCalculator (formulas),
 │                 NutritionService (food log, water, meal plans),
-│                 WorkoutService (exercises, saved workouts, sessions), AppServices (shared instances)
+│                 WorkoutService (exercises, saved workouts, sessions),
+│                 ProgressService (weigh-ins, workouts and calories for the charts), AppServices (shared instances)
 ├── ViewModels/   one ViewModel per screen; Pages/ holds the seven sidebar pages
 ├── Views/        the XAML for each screen; Pages/ holds the sidebar pages
 ├── Converters/   small XAML helpers (e.g. show a panel only on its onboarding step)
@@ -76,3 +77,17 @@ All formulas are in `Services/NutritionCalculator.cs` (pure maths, no database o
 
 Example: man, 25 years, 180 cm, 80 kg, moderate activity, build muscle →
 BMR 1805 kcal, TDEE 2798 kcal, target 3078 kcal, 144 g protein, 72 g fat, 463 g carbs, 2800 ml water.
+
+## Progress
+
+The Progress page (`ProgressViewModel`) draws its charts with [LiveCharts2](https://livecharts.dev)
+(NuGet package `LiveChartsCore.SkiaSharpView.WPF`, works offline):
+
+- **Weight**: a line of every weigh-in, with the target weight as a dashed line. "Today's weight" logs
+  a new weigh-in (one per day) and also updates the profile weight, so the nutrition targets follow it.
+- **Muscle focus**: a donut chart of how many sets each muscle group got, with a small table next to it.
+- **Workout history**: number of workouts, total and average time, total volume (reps × weight) and the list of workouts.
+- **Calorie history**: calories eaten per day as bars, with the daily target as a dashed line.
+
+The last three follow the "Last 7 days / Last 30 days" switch. The chart colors are read from the current theme
+(`ChartStyle`), so they match Dark, Light and Performance.
