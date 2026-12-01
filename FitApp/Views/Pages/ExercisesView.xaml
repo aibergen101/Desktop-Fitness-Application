@@ -116,7 +116,7 @@
                                 Looping technique video. NotifyOnTargetUpdated lets the code-behind start the clip
                                 every time a new exercise (and so a new Source) is selected. The muted clip loops like a GIF.
                             -->
-                            <MediaElement x:Name="TechniqueVideo" Stretch="Uniform" IsMuted="True" LoadedBehavior="Manual"
+                            <MediaElement x:Name="TechniqueVideo" FlowDirection="LeftToRight" Stretch="Uniform" IsMuted="True" LoadedBehavior="Manual"
                                           Source="{Binding Selected.VideoUri, NotifyOnTargetUpdated=True}"
                                           Binding.TargetUpdated="TechniqueVideo_TargetUpdated"
                                           MediaEnded="TechniqueVideo_MediaEnded"

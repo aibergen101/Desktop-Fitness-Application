@@ -1,0 +1,329 @@
+<!--
+    Arabic text for the whole app (العربية). Same keys as en.xaml.
+    Arabic is written right-to-left: LanguageService mirrors the window when this file is loaded.
+    "{0}" is replaced with a value in code (e.g. the user's name).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ===== General ===== -->
+    <sys:String x:Key="AppName">FitApp</sys:String>
+    <sys:String x:Key="Common_Next">التالي</sys:String>
+    <sys:String x:Key="Common_Back">رجوع</sys:String>
+    <sys:String x:Key="Common_Password">كلمة المرور</sys:String>
+    <sys:String x:Key="Disclaimer">الأرقام في FitApp تقديرية وليست نصيحة طبية.</sys:String>
+
+    <!-- ===== Welcome screen ===== -->
+    <sys:String x:Key="Welcome_Slogan">تمرّن بجد. تحسّن. كل يوم.</sys:String>
+    <sys:String x:Key="Welcome_Start">ابدأ</sys:String>
+    <sys:String x:Key="Welcome_Login">تسجيل الدخول</sys:String>
+    <sys:String x:Key="Welcome_AccountExists">يوجد حساب بالفعل على هذا الكمبيوتر. سجّل الدخول للمتابعة.</sys:String>
+
+    <!-- ===== Login ===== -->
+    <sys:String x:Key="Login_Greeting">مرحبًا بعودتك، {0}</sys:String>
+    <sys:String x:Key="Login_Subtitle">أدخل كلمة المرور لفتح بياناتك.</sys:String>
+    <sys:String x:Key="Login_WrongPassword">كلمة المرور غير صحيحة. حاول مرة أخرى.</sys:String>
+
+    <!-- ===== Onboarding ===== -->
+    <sys:String x:Key="Onboarding_Progress">الخطوة {0} من {1}</sys:String>
+    <sys:String x:Key="Onboarding_PickOne">يرجى اختيار خيار واحد.</sys:String>
+    <sys:String x:Key="Onboarding_Finish">إنشاء الحساب</sys:String>
+    <sys:String x:Key="Onboarding_GoalQuestion">ما هو هدفك الرئيسي؟</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle">بناء العضلات</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle_Desc">زيادة حجم العضلات مع فائض بسيط في السعرات.</sys:String>
+    <sys:String x:Key="Goal_GetStronger">زيادة القوة</sys:String>
+    <sys:String x:Key="Goal_GetStronger_Desc">رفع أوزان أثقل في التمارين الأساسية.</sys:String>
+    <sys:String x:Key="Goal_LoseWeight">خسارة الوزن</sys:String>
+    <sys:String x:Key="Goal_LoseWeight_Desc">حرق الدهون مع عجز في السعرات.</sys:String>
+    <sys:String x:Key="Goal_Recomposition">إعادة تشكيل الجسم</sys:String>
+    <sys:String x:Key="Goal_Recomposition_Desc">حرق الدهون وبناء العضلات في الوقت نفسه.</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight">الحفاظ على الوزن</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight_Desc">الحفاظ على وزنك الحالي.</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet">تحسين نظامي الغذائي</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet_Desc">تناول طعام أفضل وتتبّع ما تأكله.</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals">تخطيط وجباتي</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals_Desc">خطّط لأيام الوجبات وأعد استخدامها.</sys:String>
+    <sys:String x:Key="Onboarding_ExperienceQuestion">ما مقدار خبرتك في التمرين؟</sys:String>
+    <sys:String x:Key="Experience_Beginner">مبتدئ</sys:String>
+    <sys:String x:Key="Experience_Beginner_Desc">أقل من 6 أشهر.</sys:String>
+    <sys:String x:Key="Experience_Intermediate">متوسط</sys:String>
+    <sys:String x:Key="Experience_Intermediate_Desc">من 6 أشهر إلى سنتين.</sys:String>
+    <sys:String x:Key="Experience_Advanced">متقدم</sys:String>
+    <sys:String x:Key="Experience_Advanced_Desc">أكثر من سنتين.</sys:String>
+    <sys:String x:Key="Onboarding_ActivityQuestion">ما مدى نشاطك في حياتك اليومية؟</sys:String>
+    <sys:String x:Key="Activity_Sedentary">خامل</sys:String>
+    <sys:String x:Key="Activity_Sedentary_Desc">عمل مكتبي، رياضة قليلة أو معدومة.</sys:String>
+    <sys:String x:Key="Activity_Light">خفيف</sys:String>
+    <sys:String x:Key="Activity_Light_Desc">رياضة خفيفة من 1 إلى 3 أيام أسبوعيًا.</sys:String>
+    <sys:String x:Key="Activity_Moderate">معتدل</sys:String>
+    <sys:String x:Key="Activity_Moderate_Desc">رياضة من 3 إلى 5 أيام أسبوعيًا.</sys:String>
+    <sys:String x:Key="Activity_Active">نشيط</sys:String>
+    <sys:String x:Key="Activity_Active_Desc">رياضة شاقة من 6 إلى 7 أيام أسبوعيًا.</sys:String>
+    <sys:String x:Key="Activity_VeryActive">نشيط جدًا</sys:String>
+    <sys:String x:Key="Activity_VeryActive_Desc">عمل بدني أو تمرين مرتين يوميًا.</sys:String>
+    <sys:String x:Key="Onboarding_BodyQuestion">أخبرنا عن جسمك</sys:String>
+    <sys:String x:Key="Onboarding_BodyHint">نستخدم هذا لحساب سعراتك اليومية والعناصر الغذائية الكبرى.</sys:String>
+    <sys:String x:Key="Body_Sex">الجنس</sys:String>
+    <sys:String x:Key="Body_Male">ذكر</sys:String>
+    <sys:String x:Key="Body_Female">أنثى</sys:String>
+    <sys:String x:Key="Body_Age">العمر</sys:String>
+    <sys:String x:Key="Body_Height">الطول</sys:String>
+    <sys:String x:Key="Body_Weight">الوزن الحالي</sys:String>
+    <sys:String x:Key="Body_TargetWeight">الوزن المستهدف</sys:String>
+    <sys:String x:Key="Error_Age">يرجى إدخال عمر بين 13 و100.</sys:String>
+    <sys:String x:Key="Error_Height">يرجى إدخال طول صحيح (من 100 إلى 250 سم).</sys:String>
+    <sys:String x:Key="Error_Weight">يرجى إدخال أوزان صحيحة (من 30 إلى 300 كغ).</sys:String>
+    <sys:String x:Key="Onboarding_PreferenceQuestion">كيف تريد أن تتمرن؟</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts">سأنشئ تماريني بنفسي</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts_Desc">اختر التمارين بنفسك.</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan">ضع خطة لي</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan_Desc">سيقترح FitApp خطة (في إصدار لاحق).</sys:String>
+    <sys:String x:Key="Onboarding_RegisterTitle">أنشئ حسابك</sys:String>
+    <sys:String x:Key="Onboarding_RegisterHint">تبقى بياناتك على هذا الكمبيوتر. كلمة المرور تحميها من الأشخاص الآخرين الذين يستخدمون هذا الجهاز.</sys:String>
+    <sys:String x:Key="Register_Name">اسمك</sys:String>
+    <sys:String x:Key="Register_ConfirmPassword">تأكيد كلمة المرور</sys:String>
+    <sys:String x:Key="Register_Photo">صورة الملف الشخصي (اختياري)</sys:String>
+    <sys:String x:Key="Register_ChoosePhoto">اختيار صورة</sys:String>
+    <sys:String x:Key="Error_Name">يرجى إدخال اسمك.</sys:String>
+    <sys:String x:Key="Error_PasswordShort">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</sys:String>
+    <sys:String x:Key="Error_PasswordMismatch">كلمتا المرور غير متطابقتين.</sys:String>
+
+    <!-- ===== Sidebar ===== -->
+    <sys:String x:Key="Nav_Home">الرئيسية</sys:String>
+    <sys:String x:Key="Nav_Calendar">التقويم</sys:String>
+    <sys:String x:Key="Nav_Exercises">التمارين</sys:String>
+    <sys:String x:Key="Nav_Nutrition">التغذية</sys:String>
+    <sys:String x:Key="Nav_Progress">التقدم</sys:String>
+    <sys:String x:Key="Nav_Profile">الملف الشخصي</sys:String>
+    <sys:String x:Key="Nav_Settings">الإعدادات</sys:String>
+    <sys:String x:Key="Nav_Logout">تسجيل الخروج</sys:String>
+
+    <!-- ===== Home ===== -->
+    <sys:String x:Key="Home_Greeting">مرحبًا، {0}</sys:String>
+    <sys:String x:Key="Home_Subtitle">هل أنت مستعد للتمرين اليوم؟</sys:String>
+    <sys:String x:Key="Home_TodaysWorkout">خطة اليوم</sys:String>
+    <sys:String x:Key="Home_PlannedToday">المخطط لليوم: {0}</sys:String>
+    <sys:String x:Key="Home_NothingPlanned">لا يوجد شيء مخطط لليوم. يمكنك تخطيط التمارين في التقويم.</sys:String>
+    <sys:String x:Key="Home_StartPlanned">ابدأ تمرين اليوم</sys:String>
+    <sys:String x:Key="Home_OpenCalendar">افتح التقويم</sys:String>
+    <sys:String x:Key="Home_SavedWorkouts">التمارين المحفوظة</sys:String>
+    <sys:String x:Key="Home_NoSavedWorkouts">لا توجد تمارين محفوظة بعد. ابدأ تمرينًا فارغًا واحفظ تمارينه كتمرين.</sys:String>
+    <sys:String x:Key="Home_Start">ابدأ</sys:String>
+    <sys:String x:Key="Home_Delete">حذف</sys:String>
+    <sys:String x:Key="Home_EmptyWorkout">تمرين فارغ</sys:String>
+    <sys:String x:Key="Home_EmptyWorkoutHint">اختر أي تمارين من المكتبة أثناء التمرين.</sys:String>
+    <sys:String x:Key="Home_StartEmpty">ابدأ تمرينًا فارغًا</sys:String>
+    <sys:String x:Key="Home_CaloriesToday">سعرات اليوم</sys:String>
+    <sys:String x:Key="Home_WaterToday">ماء اليوم</sys:String>
+    <sys:String x:Key="Home_RecentWorkouts">التمارين الأخيرة</sys:String>
+    <sys:String x:Key="Home_NoWorkoutsYet">لا توجد تمارين بعد. تظهر هنا تمارينك المنتهية وملاحظاتها.</sys:String>
+    <sys:String x:Key="Error_PickWorkout">يرجى اختيار تمرين محفوظ من القائمة.</sys:String>
+
+    <!-- ===== Workout session ===== -->
+    <sys:String x:Key="Workout_Finish">إنهاء التمرين</sys:String>
+    <sys:String x:Key="Workout_Discard">تجاهل</sys:String>
+    <sys:String x:Key="Workout_DiscardQuestion">تجاهل هذا التمرين؟ لن يتم حفظ المجموعات والملاحظات المسجلة.</sys:String>
+    <sys:String x:Key="Workout_HowTo">سجّل كل مجموعة مع عدد التكرارات والوزن. اترك الوزن فارغًا لتمارين وزن الجسم. يتم تخطي الصفوف الفارغة.</sys:String>
+    <sys:String x:Key="Workout_Set">مجموعة</sys:String>
+    <sys:String x:Key="Workout_Reps">تكرارات</sys:String>
+    <sys:String x:Key="Workout_Weight">الوزن</sys:String>
+    <sys:String x:Key="Workout_AddSet">+ إضافة مجموعة</sys:String>
+    <sys:String x:Key="Workout_RemoveExercise">إزالة</sys:String>
+    <sys:String x:Key="Workout_AddExercise">إضافة تمرين</sys:String>
+    <sys:String x:Key="Workout_Notes">ملاحظات</sys:String>
+    <sys:String x:Key="Workout_NotesHint">كيف كان شعورك؟ ماذا تريد أن تغيّر في المرة القادمة؟</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplate">حفظ كتمرين</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplateHint">يحفظ قائمة التمارين هذه لتختارها من الصفحة الرئيسية. استخدام اسم موجود يحدّث ذلك التمرين.</sys:String>
+    <sys:String x:Key="Workout_TemplateName">اسم التمرين</sys:String>
+    <sys:String x:Key="Workout_SaveTemplate">حفظ قائمة التمارين</sys:String>
+    <sys:String x:Key="Workout_TemplateSaved">تم حفظ التمرين.</sys:String>
+    <!-- {0} minutes, {1} number of sets, {2} total volume, {3} kg or lbs -->
+    <sys:String x:Key="Workout_SummaryDetails">{0} دقيقة · {1} مجموعات · {2:0} {3}</sys:String>
+    <!-- {0} exercise name, {1} set number -->
+    <sys:String x:Key="Error_Reps">{0}، المجموعة {1}: يرجى إدخال التكرارات كعدد صحيح من 1 إلى 1000.</sys:String>
+    <sys:String x:Key="Error_SetWeight">{0}، المجموعة {1}: يرجى إدخال وزن من 0 إلى 1000، أو تركه فارغًا.</sys:String>
+    <sys:String x:Key="Error_NoSets">سجّل مجموعة واحدة على الأقل قبل إنهاء التمرين.</sys:String>
+    <sys:String x:Key="Error_TemplateName">يرجى إدخال اسم للتمرين.</sys:String>
+    <sys:String x:Key="Error_TemplateEmpty">أضف تمرينًا واحدًا على الأقل أولًا.</sys:String>
+
+    <!-- ===== Exercises ===== -->
+    <sys:String x:Key="Muscle_Chest">الصدر</sys:String>
+    <sys:String x:Key="Muscle_Back">الظهر</sys:String>
+    <sys:String x:Key="Muscle_Legs">الأرجل</sys:String>
+    <sys:String x:Key="Muscle_Shoulders">الأكتاف</sys:String>
+    <sys:String x:Key="Muscle_Arms">الذراعان</sys:String>
+    <sys:String x:Key="Muscle_Core">الجذع</sys:String>
+    <sys:String x:Key="Exercises_Search">ابحث عن تمارين</sys:String>
+    <sys:String x:Key="Exercises_NoVideo">لا يوجد فيديو بعد</sys:String>
+    <sys:String x:Key="Exercises_Technique">التقنية</sys:String>
+    <sys:String x:Key="Exercises_Tips">نصائح أساسية</sys:String>
+    <sys:String x:Key="Exercises_Mistakes">أخطاء شائعة</sys:String>
+    <sys:String x:Key="Exercises_CustomTag">· مخصص</sys:String>
+    <sys:String x:Key="Exercises_Delete">حذف</sys:String>
+    <sys:String x:Key="Exercises_CantDelete">هذا التمرين مستخدم في تمرين مسجّل أو محفوظ، لذا لا يمكن حذفه.</sys:String>
+    <sys:String x:Key="Exercises_AddCustom">إضافة تمرين مخصص</sys:String>
+    <sys:String x:Key="Exercises_CustomHint">التمارين المخصصة ليس لها فيديو. التقنية والنصائح والأخطاء اختيارية: اكتب واحدًا في كل سطر.</sys:String>
+    <sys:String x:Key="Exercises_Name">الاسم</sys:String>
+    <sys:String x:Key="Exercises_MuscleGroup">المجموعة العضلية</sys:String>
+    <sys:String x:Key="Exercises_StepsInput">خطوات التقنية</sys:String>
+    <sys:String x:Key="Exercises_TipsInput">نصائح أساسية</sys:String>
+    <sys:String x:Key="Exercises_MistakesInput">أخطاء شائعة</sys:String>
+    <sys:String x:Key="Exercises_Save">حفظ التمرين</sys:String>
+    <sys:String x:Key="Error_ExerciseName">يرجى إدخال اسم للتمرين.</sys:String>
+    <sys:String x:Key="Error_ExerciseExists">يوجد تمرين بهذا الاسم بالفعل.</sys:String>
+
+    <!-- ===== Nutrition ===== -->
+    <sys:String x:Key="Nutrition_Today">اليوم</sys:String>
+    <sys:String x:Key="Nutrition_TodayButton">اذهب إلى اليوم</sys:String>
+    <sys:String x:Key="Nutrition_DailyTargets">الأهداف اليومية</sys:String>
+    <!-- {0} BMR, {1} activity factor, {2} TDEE, {3} goal adjustment in % -->
+    <sys:String x:Key="Nutrition_HowCalculated">معدل الأيض الأساسي {0:0} سعرة × النشاط {1} = {2:0} سعرة (TDEE)، معدّلة حسب هدفك بنسبة {3:+0;-0;0} %.</sys:String>
+    <sys:String x:Key="Nutrition_Calories">السعرات</sys:String>
+    <sys:String x:Key="Nutrition_Protein">البروتين</sys:String>
+    <sys:String x:Key="Nutrition_Fat">الدهون</sys:String>
+    <sys:String x:Key="Nutrition_Carbs">الكربوهيدرات</sys:String>
+    <sys:String x:Key="Nutrition_Kcal">{0:0} سعرة</sys:String>
+    <sys:String x:Key="Nutrition_EntryDetails">{0:0} غ · ب {1:0} غ · د {2:0} غ · ك {3:0} غ</sys:String>
+    <sys:String x:Key="Nutrition_NoFoods">لم تتم إضافة شيء بعد.</sys:String>
+    <sys:String x:Key="Meal_Breakfast">الفطور</sys:String>
+    <sys:String x:Key="Meal_Lunch">الغداء</sys:String>
+    <sys:String x:Key="Meal_Dinner">العشاء</sys:String>
+    <sys:String x:Key="Meal_Snack">الوجبات الخفيفة</sys:String>
+    <sys:String x:Key="Nutrition_AddFood">إضافة طعام</sys:String>
+    <sys:String x:Key="Nutrition_Search">ابحث عن أطعمة</sys:String>
+    <sys:String x:Key="Nutrition_Grams">الكمية (غ)</sys:String>
+    <sys:String x:Key="Nutrition_Meal">الوجبة</sys:String>
+    <sys:String x:Key="Nutrition_PickFood">اختر طعامًا من القائمة.</sys:String>
+    <sys:String x:Key="Nutrition_Preview">{0:0} غ = {1:0} سعرة · ب {2:0.#} غ · د {3:0.#} غ · ك {4:0.#} غ</sys:String>
+    <sys:String x:Key="Nutrition_Vitamins">فيتامين C {0:0.#} ملغ · حديد {1:0.#} ملغ · كالسيوم {2:0} ملغ · فيتامين D {3:0.#} ميكروغرام</sys:String>
+    <sys:String x:Key="Nutrition_CustomFood">إضافة طعام مخصص</sys:String>
+    <sys:String x:Key="Nutrition_CustomFoodHint">القيم لكل 100 غ، كما هو مكتوب على العبوة.</sys:String>
+    <sys:String x:Key="Nutrition_FoodName">الاسم</sys:String>
+    <sys:String x:Key="Nutrition_KcalPer100">سعرة</sys:String>
+    <sys:String x:Key="Nutrition_ProteinPer100">البروتين (غ)</sys:String>
+    <sys:String x:Key="Nutrition_FatPer100">الدهون (غ)</sys:String>
+    <sys:String x:Key="Nutrition_CarbsPer100">الكربوهيدرات (غ)</sys:String>
+    <sys:String x:Key="Nutrition_SaveFood">حفظ الطعام</sys:String>
+    <sys:String x:Key="Nutrition_Water">الماء</sys:String>
+    <sys:String x:Key="Nutrition_MealPlans">خطط الوجبات</sys:String>
+    <sys:String x:Key="Nutrition_MealPlansHint">احفظ هذا اليوم كقالب، ثم أضفه إلى أي يوم آخر بنقرة واحدة.</sys:String>
+    <sys:String x:Key="Nutrition_PlanName">اسم الخطة</sys:String>
+    <sys:String x:Key="Nutrition_SavePlan">حفظ هذا اليوم</sys:String>
+    <sys:String x:Key="Nutrition_ApplyPlan">إضافة إلى هذا اليوم</sys:String>
+    <sys:String x:Key="Nutrition_DeletePlan">حذف</sys:String>
+    <sys:String x:Key="Nutrition_PlanSaved">تم حفظ خطة الوجبات.</sys:String>
+    <sys:String x:Key="Nutrition_PlanApplied">تمت إضافة خطة الوجبات إلى هذا اليوم.</sys:String>
+    <sys:String x:Key="Error_PickFood">يرجى اختيار طعام من القائمة.</sys:String>
+    <sys:String x:Key="Error_Grams">يرجى إدخال كمية بين 1 و5000 غ.</sys:String>
+    <sys:String x:Key="Error_FoodName">يرجى إدخال اسم للطعام.</sys:String>
+    <sys:String x:Key="Error_FoodValues">يرجى إدخال قيم صحيحة لكل 100 غ (900 سعرة كحد أقصى، والبروتين + الدهون + الكربوهيدرات 100 غ كحد أقصى).</sys:String>
+    <sys:String x:Key="Error_PlanName">يرجى إدخال اسم لخطة الوجبات.</sys:String>
+    <sys:String x:Key="Error_PlanEmptyDay">لا توجد أطعمة في هذا اليوم بعد، لذا لا يوجد ما يُحفظ.</sys:String>
+    <sys:String x:Key="Error_PickPlan">يرجى اختيار خطة وجبات من القائمة.</sys:String>
+
+    <!-- ===== Progress ===== -->
+    <sys:String x:Key="Progress_Subtitle">كيف تغيّر وزنك وتمرينك وأكلك.</sys:String>
+    <sys:String x:Key="Progress_Weight">الوزن</sys:String>
+    <sys:String x:Key="Progress_TargetWeight">الوزن المستهدف</sys:String>
+    <!-- {0} current weight, {1} target weight, {2} difference, {3} kg or lbs -->
+    <sys:String x:Key="Progress_WeightSummary">الآن {0:0.0} {3} · الهدف {1:0.0} {3} · المتبقي {2:0.0} {3}</sys:String>
+    <sys:String x:Key="Progress_LogWeight">وزن اليوم</sys:String>
+    <sys:String x:Key="Progress_SaveWeight">حفظ</sys:String>
+    <sys:String x:Key="Progress_LogWeightHint">وزن واحد في اليوم. الحفظ مرة أخرى اليوم يستبدل قيمة اليوم. تتحدّث أهدافك الغذائية معه.</sys:String>
+    <sys:String x:Key="Progress_Last7">آخر 7 أيام</sys:String>
+    <sys:String x:Key="Progress_Last30">آخر 30 يومًا</sys:String>
+    <sys:String x:Key="Progress_MuscleFocus">تركيز العضلات</sys:String>
+    <sys:String x:Key="Progress_MuscleFocusHint">المجموعات العضلية التي حصلت على أكبر عدد من المجموعات.</sys:String>
+    <sys:String x:Key="Progress_NoSets">لم تُسجَّل أي مجموعات في هذه الفترة بعد.</sys:String>
+    <sys:String x:Key="Progress_Sets">مجموعات</sys:String>
+    <!-- {0} number of sets, {1} share in % -->
+    <sys:String x:Key="Progress_MuscleDetails">{0} مجموعات · {1:0} %</sys:String>
+    <sys:String x:Key="Progress_WorkoutHistory">سجل التمارين</sys:String>
+    <sys:String x:Key="Progress_Workouts">التمارين</sys:String>
+    <sys:String x:Key="Progress_TotalTime">الوقت الإجمالي</sys:String>
+    <sys:String x:Key="Progress_AverageTime">متوسط التمرين</sys:String>
+    <sys:String x:Key="Progress_TotalVolume">الحجم الإجمالي</sys:String>
+    <sys:String x:Key="Progress_NoWorkouts">لا توجد تمارين في هذه الفترة بعد.</sys:String>
+    <sys:String x:Key="Progress_CalorieHistory">سجل السعرات</sys:String>
+    <sys:String x:Key="Progress_Eaten">المتناوَل</sys:String>
+    <sys:String x:Key="Progress_CalorieTarget">الهدف اليومي</sys:String>
+    <!-- {0} average kcal, {1} days with food logged, {2} days in the period, {3} target kcal -->
+    <sys:String x:Key="Progress_CalorieSummary">متوسط {0:N0} سعرة في {1} من {2} أيام سُجّل فيها طعام · الهدف {3:N0} سعرة</sys:String>
+    <!-- {0} target kcal -->
+    <sys:String x:Key="Progress_NoCalories">لم يُسجَّل أي طعام في هذه الفترة بعد · الهدف {0:N0} سعرة</sys:String>
+    <sys:String x:Key="Error_LogWeight">يرجى إدخال وزن بين 20 و400 كغ (44 و880 رطلًا).</sys:String>
+
+    <!-- ===== Calendar ===== -->
+    <sys:String x:Key="Calendar_Subtitle">خطّط لتمارينك وراجع ما أنجزته.</sys:String>
+    <sys:String x:Key="Calendar_Today">اليوم</sys:String>
+    <sys:String x:Key="Calendar_LegendPlanned">مخطط</sys:String>
+    <sys:String x:Key="Calendar_LegendDone">منجز</sys:String>
+    <sys:String x:Key="Calendar_LegendMissed">فائت</sys:String>
+    <sys:String x:Key="Calendar_OneWorkout">✓ تمرين واحد</sys:String>
+    <!-- {0} number of workouts done that day -->
+    <sys:String x:Key="Calendar_ManyWorkouts">✓ {0} تمارين</sys:String>
+    <sys:String x:Key="Calendar_NothingPlanned">لا يوجد شيء مخطط لهذا اليوم.</sys:String>
+    <sys:String x:Key="Calendar_Planned">التمرين المخطط</sys:String>
+    <sys:String x:Key="Calendar_StatusDone">✓ منجز</sys:String>
+    <sys:String x:Key="Calendar_StatusUpcoming">لم يُنجز بعد</sys:String>
+    <sys:String x:Key="Calendar_StatusMissed">فائت</sys:String>
+    <sys:String x:Key="Calendar_Start">ابدأ التمرين</sys:String>
+    <sys:String x:Key="Calendar_RemovePlan">إزالة الخطة</sys:String>
+    <sys:String x:Key="Calendar_PlanWorkout">تخطيط تمرين</sys:String>
+    <sys:String x:Key="Calendar_NoSavedWorkouts">لا توجد تمارين محفوظة بعد. ابدأ تمرينًا فارغًا في الصفحة الرئيسية واستخدم "حفظ كتمرين" لتخطيطه هنا.</sys:String>
+    <sys:String x:Key="Calendar_Plan">خطّط لهذا اليوم</sys:String>
+    <sys:String x:Key="Calendar_OnePlanHint">تمرين واحد في اليوم. التخطيط مرة أخرى يستبدل الخطة.</sys:String>
+    <sys:String x:Key="Calendar_WorkoutsDone">التمارين المنجزة</sys:String>
+    <sys:String x:Key="Calendar_NothingDone">لا توجد تمارين في هذا اليوم.</sys:String>
+    <sys:String x:Key="Error_CannotPlan">لم يعد بالإمكان تخطيط هذا اليوم: إنه في الماضي أو تم إنجاز تمرينه بالفعل.</sys:String>
+    <sys:String x:Key="Error_WorkoutRunning">هناك تمرين قيد التشغيل بالفعل. أنهِه أولًا (الرئيسية).</sys:String>
+
+    <!-- ===== Profile ===== -->
+    <sys:String x:Key="Profile_Subtitle">بياناتك. تُحسب أهدافك اليومية منها.</sys:String>
+    <sys:String x:Key="Profile_RemovePhoto">إزالة الصورة</sys:String>
+    <sys:String x:Key="Profile_Body">الجسم</sys:String>
+    <sys:String x:Key="Profile_UnitsHint">الوحدات تتبع اختيارك في الإعدادات.</sys:String>
+    <sys:String x:Key="Profile_WeightHint">يُحفظ الوزن الحالي الجديد أيضًا كوزن اليوم في صفحة التقدم.</sys:String>
+    <sys:String x:Key="Profile_GoalAndTraining">الهدف والتمرين</sys:String>
+    <sys:String x:Key="Profile_Goal">الهدف الرئيسي</sys:String>
+    <sys:String x:Key="Profile_Experience">خبرة التمرين</sys:String>
+    <sys:String x:Key="Profile_Activity">مستوى النشاط</sys:String>
+    <sys:String x:Key="Profile_Preference">تفضيل التمرين</sys:String>
+    <sys:String x:Key="Profile_Save">حفظ التغييرات</sys:String>
+    <sys:String x:Key="Profile_Saved">تم حفظ الملف الشخصي. تم تحديث أهدافك اليومية.</sys:String>
+    <sys:String x:Key="Profile_YourNumbers">أرقامك</sys:String>
+    <sys:String x:Key="Profile_Bmi">مؤشر كتلة الجسم</sys:String>
+    <sys:String x:Key="Profile_PreviewHint">تتحدّث هذه الأرقام أثناء الكتابة. احفظ لاستخدامها في كل مكان.</sys:String>
+    <sys:String x:Key="Profile_PreviewInvalid">أدخل عمرًا وطولًا وأوزانًا صحيحة لرؤية أرقامك.</sys:String>
+    <sys:String x:Key="Bmi_Underweight">نقص الوزن</sys:String>
+    <sys:String x:Key="Bmi_Normal">وزن طبيعي</sys:String>
+    <sys:String x:Key="Bmi_Overweight">زيادة الوزن</sys:String>
+    <sys:String x:Key="Bmi_Obese">سمنة</sys:String>
+    <sys:String x:Key="Profile_ChangePassword">تغيير كلمة المرور</sys:String>
+    <sys:String x:Key="Profile_CurrentPassword">كلمة المرور الحالية</sys:String>
+    <sys:String x:Key="Profile_NewPassword">كلمة المرور الجديدة</sys:String>
+    <sys:String x:Key="Profile_ChangePasswordButton">تغيير كلمة المرور</sys:String>
+    <sys:String x:Key="Profile_PasswordChanged">تم تغيير كلمة المرور.</sys:String>
+    <sys:String x:Key="Error_CurrentPassword">كلمة المرور الحالية غير صحيحة.</sys:String>
+
+    <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings_Subtitle">تُحفظ التغييرات فور النقر عليها.</sys:String>
+    <sys:String x:Key="Settings_Theme">المظهر</sys:String>
+    <sys:String x:Key="Theme_Dark">داكن</sys:String>
+    <sys:String x:Key="Theme_Dark_Desc">المظهر الافتراضي. مريح للعينين.</sys:String>
+    <sys:String x:Key="Theme_Light">فاتح</sys:String>
+    <sys:String x:Key="Theme_Light_Desc">ساطع ونظيف، مناسب للنهار.</sys:String>
+    <sys:String x:Key="Theme_Performance">الأداء</sys:String>
+    <sys:String x:Key="Theme_Performance_Desc">أسود مع لمسة نيون، بأسلوب صالة الرياضة.</sys:String>
+    <sys:String x:Key="Settings_Units">الوحدات</sys:String>
+    <sys:String x:Key="Settings_WeightUnit">الوزن</sys:String>
+    <sys:String x:Key="Settings_HeightUnit">الطول</sys:String>
+    <sys:String x:Key="Settings_Kg">kg</sys:String>
+    <sys:String x:Key="Settings_Lbs">lbs</sys:String>
+    <sys:String x:Key="Settings_Cm">cm</sys:String>
+    <sys:String x:Key="Settings_In">in</sys:String>
+    <sys:String x:Key="Settings_UnitsHint">تُحفظ بياناتك دائمًا بالكيلوغرام والسنتيمتر، لذا فإن تغيير الوحدات لا يغيّر أرقامك أبدًا. تستخدم الصفحات الوحدة الجديدة في المرة القادمة التي تفتحها فيها.</sys:String>
+    <sys:String x:Key="Settings_Language">اللغة</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">يتغيّر التطبيق بالكامل فورًا. تُعرض العربية من اليمين إلى اليسار.</sys:String>
+</ResourceDictionary>

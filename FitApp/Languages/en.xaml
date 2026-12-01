@@ -11,7 +11,6 @@
     <sys:String x:Key="Common_Next">Next</sys:String>
     <sys:String x:Key="Common_Back">Back</sys:String>
     <sys:String x:Key="Common_Password">Password</sys:String>
-    <sys:String x:Key="Common_ComingSoon">This page is coming soon.</sys:String>
     <sys:String x:Key="Disclaimer">The numbers in FitApp are estimates and not medical advice.</sys:String>
 
     <!-- ===== Welcome screen ===== -->
@@ -279,7 +278,36 @@
     <sys:String x:Key="Error_CannotPlan">This day can't be planned any more: it is in the past or its workout is already done.</sys:String>
     <sys:String x:Key="Error_WorkoutRunning">A workout is already running. Finish it first (Home).</sys:String>
 
+    <!-- ===== Profile ===== -->
+    <sys:String x:Key="Profile_Subtitle">Your details. Your daily targets are calculated from them.</sys:String>
+    <sys:String x:Key="Profile_RemovePhoto">Remove photo</sys:String>
+    <sys:String x:Key="Profile_Body">Body</sys:String>
+    <sys:String x:Key="Profile_UnitsHint">Units follow your choice in Settings.</sys:String>
+    <sys:String x:Key="Profile_WeightHint">A new current weight is also saved as today's weigh-in on the Progress page.</sys:String>
+    <sys:String x:Key="Profile_GoalAndTraining">Goal and training</sys:String>
+    <sys:String x:Key="Profile_Goal">Main goal</sys:String>
+    <sys:String x:Key="Profile_Experience">Training experience</sys:String>
+    <sys:String x:Key="Profile_Activity">Activity level</sys:String>
+    <sys:String x:Key="Profile_Preference">Workout preference</sys:String>
+    <sys:String x:Key="Profile_Save">Save changes</sys:String>
+    <sys:String x:Key="Profile_Saved">Profile saved. Your daily targets are updated.</sys:String>
+    <sys:String x:Key="Profile_YourNumbers">Your numbers</sys:String>
+    <sys:String x:Key="Profile_Bmi">BMI</sys:String>
+    <sys:String x:Key="Profile_PreviewHint">These numbers update while you type. Save to use them everywhere.</sys:String>
+    <sys:String x:Key="Profile_PreviewInvalid">Enter a valid age, height and weights to see your numbers.</sys:String>
+    <sys:String x:Key="Bmi_Underweight">Underweight</sys:String>
+    <sys:String x:Key="Bmi_Normal">Normal weight</sys:String>
+    <sys:String x:Key="Bmi_Overweight">Overweight</sys:String>
+    <sys:String x:Key="Bmi_Obese">Obese</sys:String>
+    <sys:String x:Key="Profile_ChangePassword">Change password</sys:String>
+    <sys:String x:Key="Profile_CurrentPassword">Current password</sys:String>
+    <sys:String x:Key="Profile_NewPassword">New password</sys:String>
+    <sys:String x:Key="Profile_ChangePasswordButton">Change password</sys:String>
+    <sys:String x:Key="Profile_PasswordChanged">Password changed.</sys:String>
+    <sys:String x:Key="Error_CurrentPassword">The current password is wrong.</sys:String>
+
     <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings_Subtitle">Changes are saved as soon as you click them.</sys:String>
     <sys:String x:Key="Settings_Theme">Theme</sys:String>
     <sys:String x:Key="Theme_Dark">Dark</sys:String>
     <sys:String x:Key="Theme_Dark_Desc">The default theme. Easy on the eyes.</sys:String>
@@ -287,4 +315,14 @@
     <sys:String x:Key="Theme_Light_Desc">Bright and clean, good for daytime.</sys:String>
     <sys:String x:Key="Theme_Performance">Performance</sys:String>
     <sys:String x:Key="Theme_Performance_Desc">Black with a neon accent, gym style.</sys:String>
+    <sys:String x:Key="Settings_Units">Units</sys:String>
+    <sys:String x:Key="Settings_WeightUnit">Weight</sys:String>
+    <sys:String x:Key="Settings_HeightUnit">Height</sys:String>
+    <sys:String x:Key="Settings_Kg">kg</sys:String>
+    <sys:String x:Key="Settings_Lbs">lbs</sys:String>
+    <sys:String x:Key="Settings_Cm">cm</sys:String>
+    <sys:String x:Key="Settings_In">in</sys:String>
+    <sys:String x:Key="Settings_UnitsHint">Your data is always stored in kg and cm, so switching units never changes your numbers. Pages use the new unit the next time you open them.</sys:String>
+    <sys:String x:Key="Settings_Language">Language</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">The whole app switches at once. Arabic is shown right-to-left.</sys:String>
 </ResourceDictionary>

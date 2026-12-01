@@ -1,0 +1,328 @@
+<!--
+    French text for the whole app (Français). Same keys as en.xaml.
+    "{0}" is replaced with a value in code (e.g. the user's name).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ===== General ===== -->
+    <sys:String x:Key="AppName">FitApp</sys:String>
+    <sys:String x:Key="Common_Next">Suivant</sys:String>
+    <sys:String x:Key="Common_Back">Retour</sys:String>
+    <sys:String x:Key="Common_Password">Mot de passe</sys:String>
+    <sys:String x:Key="Disclaimer">Les chiffres de FitApp sont des estimations et ne constituent pas un avis médical.</sys:String>
+
+    <!-- ===== Welcome screen ===== -->
+    <sys:String x:Key="Welcome_Slogan">Entraîne-toi dur. Progresse. Chaque jour.</sys:String>
+    <sys:String x:Key="Welcome_Start">Commencer</sys:String>
+    <sys:String x:Key="Welcome_Login">Se connecter</sys:String>
+    <sys:String x:Key="Welcome_AccountExists">Un compte existe déjà sur cet ordinateur. Connecte-toi pour continuer.</sys:String>
+
+    <!-- ===== Login ===== -->
+    <sys:String x:Key="Login_Greeting">Bon retour, {0}</sys:String>
+    <sys:String x:Key="Login_Subtitle">Saisis ton mot de passe pour ouvrir tes données.</sys:String>
+    <sys:String x:Key="Login_WrongPassword">Mot de passe incorrect. Réessaie.</sys:String>
+
+    <!-- ===== Onboarding ===== -->
+    <sys:String x:Key="Onboarding_Progress">Étape {0} sur {1}</sys:String>
+    <sys:String x:Key="Onboarding_PickOne">Choisis une option.</sys:String>
+    <sys:String x:Key="Onboarding_Finish">Créer le compte</sys:String>
+    <sys:String x:Key="Onboarding_GoalQuestion">Quel est ton objectif principal ?</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle">Prendre du muscle</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle_Desc">Gagner du volume musculaire avec un léger surplus calorique.</sys:String>
+    <sys:String x:Key="Goal_GetStronger">Devenir plus fort</sys:String>
+    <sys:String x:Key="Goal_GetStronger_Desc">Soulever plus lourd sur les exercices de base.</sys:String>
+    <sys:String x:Key="Goal_LoseWeight">Perdre du poids</sys:String>
+    <sys:String x:Key="Goal_LoseWeight_Desc">Perdre de la graisse avec un déficit calorique.</sys:String>
+    <sys:String x:Key="Goal_Recomposition">Recomposition</sys:String>
+    <sys:String x:Key="Goal_Recomposition_Desc">Perdre de la graisse et gagner du muscle en même temps.</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight">Maintenir mon poids</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight_Desc">Garder ton poids actuel.</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet">Améliorer mon alimentation</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet_Desc">Mieux manger et suivre ce que tu manges.</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals">Planifier mes repas</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals_Desc">Planifier et réutiliser des journées de repas.</sys:String>
+    <sys:String x:Key="Onboarding_ExperienceQuestion">Quelle est ton expérience d'entraînement ?</sys:String>
+    <sys:String x:Key="Experience_Beginner">Débutant</sys:String>
+    <sys:String x:Key="Experience_Beginner_Desc">Moins de 6 mois.</sys:String>
+    <sys:String x:Key="Experience_Intermediate">Intermédiaire</sys:String>
+    <sys:String x:Key="Experience_Intermediate_Desc">De 6 mois à 2 ans.</sys:String>
+    <sys:String x:Key="Experience_Advanced">Avancé</sys:String>
+    <sys:String x:Key="Experience_Advanced_Desc">Plus de 2 ans.</sys:String>
+    <sys:String x:Key="Onboarding_ActivityQuestion">Quel est ton niveau d'activité au quotidien ?</sys:String>
+    <sys:String x:Key="Activity_Sedentary">Sédentaire</sys:String>
+    <sys:String x:Key="Activity_Sedentary_Desc">Travail de bureau, peu ou pas de sport.</sys:String>
+    <sys:String x:Key="Activity_Light">Léger</sys:String>
+    <sys:String x:Key="Activity_Light_Desc">Sport léger 1 à 3 jours par semaine.</sys:String>
+    <sys:String x:Key="Activity_Moderate">Modéré</sys:String>
+    <sys:String x:Key="Activity_Moderate_Desc">Sport 3 à 5 jours par semaine.</sys:String>
+    <sys:String x:Key="Activity_Active">Actif</sys:String>
+    <sys:String x:Key="Activity_Active_Desc">Sport intense 6 à 7 jours par semaine.</sys:String>
+    <sys:String x:Key="Activity_VeryActive">Très actif</sys:String>
+    <sys:String x:Key="Activity_VeryActive_Desc">Travail physique ou entraînement deux fois par jour.</sys:String>
+    <sys:String x:Key="Onboarding_BodyQuestion">Parle-nous de ton corps</sys:String>
+    <sys:String x:Key="Onboarding_BodyHint">Nous l'utilisons pour calculer tes calories et macros quotidiennes.</sys:String>
+    <sys:String x:Key="Body_Sex">Sexe</sys:String>
+    <sys:String x:Key="Body_Male">Homme</sys:String>
+    <sys:String x:Key="Body_Female">Femme</sys:String>
+    <sys:String x:Key="Body_Age">Âge</sys:String>
+    <sys:String x:Key="Body_Height">Taille</sys:String>
+    <sys:String x:Key="Body_Weight">Poids actuel</sys:String>
+    <sys:String x:Key="Body_TargetWeight">Poids cible</sys:String>
+    <sys:String x:Key="Error_Age">Saisis un âge entre 13 et 100 ans.</sys:String>
+    <sys:String x:Key="Error_Height">Saisis une taille valide (100 à 250 cm).</sys:String>
+    <sys:String x:Key="Error_Weight">Saisis des poids valides (30 à 300 kg).</sys:String>
+    <sys:String x:Key="Onboarding_PreferenceQuestion">Comment veux-tu t'entraîner ?</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts">Je crée mes propres séances</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts_Desc">Choisis toi-même les exercices.</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan">Crée un programme pour moi</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan_Desc">FitApp proposera un programme (dans une prochaine version).</sys:String>
+    <sys:String x:Key="Onboarding_RegisterTitle">Crée ton compte</sys:String>
+    <sys:String x:Key="Onboarding_RegisterHint">Tes données restent sur cet ordinateur. Le mot de passe les protège des autres personnes qui utilisent ce PC.</sys:String>
+    <sys:String x:Key="Register_Name">Ton prénom</sys:String>
+    <sys:String x:Key="Register_ConfirmPassword">Confirme le mot de passe</sys:String>
+    <sys:String x:Key="Register_Photo">Photo de profil (facultatif)</sys:String>
+    <sys:String x:Key="Register_ChoosePhoto">Choisir une photo</sys:String>
+    <sys:String x:Key="Error_Name">Saisis ton prénom.</sys:String>
+    <sys:String x:Key="Error_PasswordShort">Le mot de passe doit contenir au moins 6 caractères.</sys:String>
+    <sys:String x:Key="Error_PasswordMismatch">Les mots de passe ne correspondent pas.</sys:String>
+
+    <!-- ===== Sidebar ===== -->
+    <sys:String x:Key="Nav_Home">Accueil</sys:String>
+    <sys:String x:Key="Nav_Calendar">Calendrier</sys:String>
+    <sys:String x:Key="Nav_Exercises">Exercices</sys:String>
+    <sys:String x:Key="Nav_Nutrition">Nutrition</sys:String>
+    <sys:String x:Key="Nav_Progress">Progrès</sys:String>
+    <sys:String x:Key="Nav_Profile">Profil</sys:String>
+    <sys:String x:Key="Nav_Settings">Paramètres</sys:String>
+    <sys:String x:Key="Nav_Logout">Se déconnecter</sys:String>
+
+    <!-- ===== Home ===== -->
+    <sys:String x:Key="Home_Greeting">Salut, {0}</sys:String>
+    <sys:String x:Key="Home_Subtitle">Prêt à t'entraîner aujourd'hui ?</sys:String>
+    <sys:String x:Key="Home_TodaysWorkout">Programme du jour</sys:String>
+    <sys:String x:Key="Home_PlannedToday">Prévu aujourd'hui : {0}</sys:String>
+    <sys:String x:Key="Home_NothingPlanned">Rien de prévu aujourd'hui. Tu peux planifier des séances dans le Calendrier.</sys:String>
+    <sys:String x:Key="Home_StartPlanned">Commencer la séance du jour</sys:String>
+    <sys:String x:Key="Home_OpenCalendar">Ouvrir le Calendrier</sys:String>
+    <sys:String x:Key="Home_SavedWorkouts">Séances enregistrées</sys:String>
+    <sys:String x:Key="Home_NoSavedWorkouts">Aucune séance enregistrée. Commence une séance vide et enregistre ses exercices comme séance.</sys:String>
+    <sys:String x:Key="Home_Start">Commencer</sys:String>
+    <sys:String x:Key="Home_Delete">Supprimer</sys:String>
+    <sys:String x:Key="Home_EmptyWorkout">Séance vide</sys:String>
+    <sys:String x:Key="Home_EmptyWorkoutHint">Choisis n'importe quels exercices de la bibliothèque pendant l'entraînement.</sys:String>
+    <sys:String x:Key="Home_StartEmpty">Commencer une séance vide</sys:String>
+    <sys:String x:Key="Home_CaloriesToday">Calories aujourd'hui</sys:String>
+    <sys:String x:Key="Home_WaterToday">Eau aujourd'hui</sys:String>
+    <sys:String x:Key="Home_RecentWorkouts">Séances récentes</sys:String>
+    <sys:String x:Key="Home_NoWorkoutsYet">Pas encore de séance. Tes séances terminées et leurs notes apparaissent ici.</sys:String>
+    <sys:String x:Key="Error_PickWorkout">Choisis une séance enregistrée dans la liste.</sys:String>
+
+    <!-- ===== Workout session ===== -->
+    <sys:String x:Key="Workout_Finish">Terminer la séance</sys:String>
+    <sys:String x:Key="Workout_Discard">Abandonner</sys:String>
+    <sys:String x:Key="Workout_DiscardQuestion">Abandonner cette séance ? Les séries et notes saisies ne seront pas enregistrées.</sys:String>
+    <sys:String x:Key="Workout_HowTo">Note chaque série avec ses répétitions et son poids. Laisse le poids vide pour les exercices au poids du corps. Les lignes vides sont ignorées.</sys:String>
+    <sys:String x:Key="Workout_Set">Série</sys:String>
+    <sys:String x:Key="Workout_Reps">Répétitions</sys:String>
+    <sys:String x:Key="Workout_Weight">Poids</sys:String>
+    <sys:String x:Key="Workout_AddSet">+ Ajouter une série</sys:String>
+    <sys:String x:Key="Workout_RemoveExercise">Retirer</sys:String>
+    <sys:String x:Key="Workout_AddExercise">Ajouter un exercice</sys:String>
+    <sys:String x:Key="Workout_Notes">Notes</sys:String>
+    <sys:String x:Key="Workout_NotesHint">Comment ça s'est passé ? Que veux-tu changer la prochaine fois ?</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplate">Enregistrer comme séance</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplateHint">Enregistre cette liste d'exercices pour la choisir sur la page Accueil. Un nom existant met à jour cette séance.</sys:String>
+    <sys:String x:Key="Workout_TemplateName">Nom de la séance</sys:String>
+    <sys:String x:Key="Workout_SaveTemplate">Enregistrer la liste</sys:String>
+    <sys:String x:Key="Workout_TemplateSaved">Séance enregistrée.</sys:String>
+    <!-- {0} minutes, {1} number of sets, {2} total volume, {3} kg or lbs -->
+    <sys:String x:Key="Workout_SummaryDetails">{0} min · {1} séries · {2:0} {3}</sys:String>
+    <!-- {0} exercise name, {1} set number -->
+    <sys:String x:Key="Error_Reps">{0}, série {1} : saisis un nombre entier de répétitions entre 1 et 1000.</sys:String>
+    <sys:String x:Key="Error_SetWeight">{0}, série {1} : saisis un poids entre 0 et 1000, ou laisse vide.</sys:String>
+    <sys:String x:Key="Error_NoSets">Note au moins une série avant de terminer la séance.</sys:String>
+    <sys:String x:Key="Error_TemplateName">Saisis un nom pour la séance.</sys:String>
+    <sys:String x:Key="Error_TemplateEmpty">Ajoute d'abord au moins un exercice.</sys:String>
+
+    <!-- ===== Exercises ===== -->
+    <sys:String x:Key="Muscle_Chest">Pectoraux</sys:String>
+    <sys:String x:Key="Muscle_Back">Dos</sys:String>
+    <sys:String x:Key="Muscle_Legs">Jambes</sys:String>
+    <sys:String x:Key="Muscle_Shoulders">Épaules</sys:String>
+    <sys:String x:Key="Muscle_Arms">Bras</sys:String>
+    <sys:String x:Key="Muscle_Core">Abdominaux</sys:String>
+    <sys:String x:Key="Exercises_Search">Rechercher des exercices</sys:String>
+    <sys:String x:Key="Exercises_NoVideo">Pas encore de vidéo</sys:String>
+    <sys:String x:Key="Exercises_Technique">Technique</sys:String>
+    <sys:String x:Key="Exercises_Tips">Conseils clés</sys:String>
+    <sys:String x:Key="Exercises_Mistakes">Erreurs fréquentes</sys:String>
+    <sys:String x:Key="Exercises_CustomTag">· Personnalisé</sys:String>
+    <sys:String x:Key="Exercises_Delete">Supprimer</sys:String>
+    <sys:String x:Key="Exercises_CantDelete">Cet exercice est utilisé dans une séance notée ou enregistrée, il ne peut donc pas être supprimé.</sys:String>
+    <sys:String x:Key="Exercises_AddCustom">Ajouter un exercice personnalisé</sys:String>
+    <sys:String x:Key="Exercises_CustomHint">Les exercices personnalisés n'ont pas de vidéo. Technique, conseils et erreurs sont facultatifs : un par ligne.</sys:String>
+    <sys:String x:Key="Exercises_Name">Nom</sys:String>
+    <sys:String x:Key="Exercises_MuscleGroup">Groupe musculaire</sys:String>
+    <sys:String x:Key="Exercises_StepsInput">Étapes de la technique</sys:String>
+    <sys:String x:Key="Exercises_TipsInput">Conseils clés</sys:String>
+    <sys:String x:Key="Exercises_MistakesInput">Erreurs fréquentes</sys:String>
+    <sys:String x:Key="Exercises_Save">Enregistrer l'exercice</sys:String>
+    <sys:String x:Key="Error_ExerciseName">Saisis un nom pour l'exercice.</sys:String>
+    <sys:String x:Key="Error_ExerciseExists">Un exercice avec ce nom existe déjà.</sys:String>
+
+    <!-- ===== Nutrition ===== -->
+    <sys:String x:Key="Nutrition_Today">Aujourd'hui</sys:String>
+    <sys:String x:Key="Nutrition_TodayButton">Aller à aujourd'hui</sys:String>
+    <sys:String x:Key="Nutrition_DailyTargets">Objectifs quotidiens</sys:String>
+    <!-- {0} BMR, {1} activity factor, {2} TDEE, {3} goal adjustment in % -->
+    <sys:String x:Key="Nutrition_HowCalculated">Métabolisme de base {0:0} kcal × activité {1} = {2:0} kcal (DEJ), ajusté à ton objectif de {3:+0;-0;0} %.</sys:String>
+    <sys:String x:Key="Nutrition_Calories">Calories</sys:String>
+    <sys:String x:Key="Nutrition_Protein">Protéines</sys:String>
+    <sys:String x:Key="Nutrition_Fat">Lipides</sys:String>
+    <sys:String x:Key="Nutrition_Carbs">Glucides</sys:String>
+    <sys:String x:Key="Nutrition_Kcal">{0:0} kcal</sys:String>
+    <sys:String x:Key="Nutrition_EntryDetails">{0:0} g · P {1:0} g · L {2:0} g · G {3:0} g</sys:String>
+    <sys:String x:Key="Nutrition_NoFoods">Rien d'ajouté pour l'instant.</sys:String>
+    <sys:String x:Key="Meal_Breakfast">Petit-déjeuner</sys:String>
+    <sys:String x:Key="Meal_Lunch">Déjeuner</sys:String>
+    <sys:String x:Key="Meal_Dinner">Dîner</sys:String>
+    <sys:String x:Key="Meal_Snack">Collations</sys:String>
+    <sys:String x:Key="Nutrition_AddFood">Ajouter un aliment</sys:String>
+    <sys:String x:Key="Nutrition_Search">Rechercher des aliments</sys:String>
+    <sys:String x:Key="Nutrition_Grams">Quantité (g)</sys:String>
+    <sys:String x:Key="Nutrition_Meal">Repas</sys:String>
+    <sys:String x:Key="Nutrition_PickFood">Choisis un aliment dans la liste.</sys:String>
+    <sys:String x:Key="Nutrition_Preview">{0:0} g = {1:0} kcal · P {2:0.#} g · L {3:0.#} g · G {4:0.#} g</sys:String>
+    <sys:String x:Key="Nutrition_Vitamins">Vitamine C {0:0.#} mg · Fer {1:0.#} mg · Calcium {2:0} mg · Vitamine D {3:0.#} µg</sys:String>
+    <sys:String x:Key="Nutrition_CustomFood">Ajouter un aliment personnalisé</sys:String>
+    <sys:String x:Key="Nutrition_CustomFoodHint">Valeurs pour 100 g, comme indiqué sur l'emballage.</sys:String>
+    <sys:String x:Key="Nutrition_FoodName">Nom</sys:String>
+    <sys:String x:Key="Nutrition_KcalPer100">kcal</sys:String>
+    <sys:String x:Key="Nutrition_ProteinPer100">Protéines (g)</sys:String>
+    <sys:String x:Key="Nutrition_FatPer100">Lipides (g)</sys:String>
+    <sys:String x:Key="Nutrition_CarbsPer100">Glucides (g)</sys:String>
+    <sys:String x:Key="Nutrition_SaveFood">Enregistrer l'aliment</sys:String>
+    <sys:String x:Key="Nutrition_Water">Eau</sys:String>
+    <sys:String x:Key="Nutrition_MealPlans">Plans de repas</sys:String>
+    <sys:String x:Key="Nutrition_MealPlansHint">Enregistre cette journée comme modèle, puis ajoute-la à n'importe quel autre jour en un clic.</sys:String>
+    <sys:String x:Key="Nutrition_PlanName">Nom du plan</sys:String>
+    <sys:String x:Key="Nutrition_SavePlan">Enregistrer cette journée</sys:String>
+    <sys:String x:Key="Nutrition_ApplyPlan">Ajouter à ce jour</sys:String>
+    <sys:String x:Key="Nutrition_DeletePlan">Supprimer</sys:String>
+    <sys:String x:Key="Nutrition_PlanSaved">Plan de repas enregistré.</sys:String>
+    <sys:String x:Key="Nutrition_PlanApplied">Plan de repas ajouté à ce jour.</sys:String>
+    <sys:String x:Key="Error_PickFood">Choisis un aliment dans la liste.</sys:String>
+    <sys:String x:Key="Error_Grams">Saisis une quantité entre 1 et 5000 g.</sys:String>
+    <sys:String x:Key="Error_FoodName">Saisis un nom pour l'aliment.</sys:String>
+    <sys:String x:Key="Error_FoodValues">Saisis des valeurs valides pour 100 g (900 kcal au maximum, et protéines + lipides + glucides 100 g au maximum).</sys:String>
+    <sys:String x:Key="Error_PlanName">Saisis un nom pour le plan de repas.</sys:String>
+    <sys:String x:Key="Error_PlanEmptyDay">Ce jour n'a encore aucun aliment, il n'y a donc rien à enregistrer.</sys:String>
+    <sys:String x:Key="Error_PickPlan">Choisis un plan de repas dans la liste.</sys:String>
+
+    <!-- ===== Progress ===== -->
+    <sys:String x:Key="Progress_Subtitle">L'évolution de ton poids, de ton entraînement et de ton alimentation.</sys:String>
+    <sys:String x:Key="Progress_Weight">Poids</sys:String>
+    <sys:String x:Key="Progress_TargetWeight">Poids cible</sys:String>
+    <!-- {0} current weight, {1} target weight, {2} difference, {3} kg or lbs -->
+    <sys:String x:Key="Progress_WeightSummary">Actuel {0:0.0} {3} · cible {1:0.0} {3} · encore {2:0.0} {3}</sys:String>
+    <sys:String x:Key="Progress_LogWeight">Poids du jour</sys:String>
+    <sys:String x:Key="Progress_SaveWeight">Enregistrer</sys:String>
+    <sys:String x:Key="Progress_LogWeightHint">Une pesée par jour. Enregistrer à nouveau aujourd'hui remplace la valeur du jour. Tes objectifs nutritionnels sont mis à jour en même temps.</sys:String>
+    <sys:String x:Key="Progress_Last7">7 derniers jours</sys:String>
+    <sys:String x:Key="Progress_Last30">30 derniers jours</sys:String>
+    <sys:String x:Key="Progress_MuscleFocus">Groupes musculaires</sys:String>
+    <sys:String x:Key="Progress_MuscleFocusHint">Les groupes musculaires qui ont reçu le plus de séries.</sys:String>
+    <sys:String x:Key="Progress_NoSets">Aucune série notée sur cette période.</sys:String>
+    <sys:String x:Key="Progress_Sets">séries</sys:String>
+    <!-- {0} number of sets, {1} share in % -->
+    <sys:String x:Key="Progress_MuscleDetails">{0} séries · {1:0} %</sys:String>
+    <sys:String x:Key="Progress_WorkoutHistory">Historique des séances</sys:String>
+    <sys:String x:Key="Progress_Workouts">Séances</sys:String>
+    <sys:String x:Key="Progress_TotalTime">Temps total</sys:String>
+    <sys:String x:Key="Progress_AverageTime">Séance moyenne</sys:String>
+    <sys:String x:Key="Progress_TotalVolume">Volume total</sys:String>
+    <sys:String x:Key="Progress_NoWorkouts">Aucune séance sur cette période.</sys:String>
+    <sys:String x:Key="Progress_CalorieHistory">Historique des calories</sys:String>
+    <sys:String x:Key="Progress_Eaten">Consommées</sys:String>
+    <sys:String x:Key="Progress_CalorieTarget">Objectif quotidien</sys:String>
+    <!-- {0} average kcal, {1} days with food logged, {2} days in the period, {3} target kcal -->
+    <sys:String x:Key="Progress_CalorieSummary">Moyenne de {0:N0} kcal sur les {1} jours sur {2} avec des repas notés · objectif {3:N0} kcal</sys:String>
+    <!-- {0} target kcal -->
+    <sys:String x:Key="Progress_NoCalories">Aucun repas noté sur cette période · objectif {0:N0} kcal</sys:String>
+    <sys:String x:Key="Error_LogWeight">Saisis un poids entre 20 et 400 kg (44 et 880 lbs).</sys:String>
+
+    <!-- ===== Calendar ===== -->
+    <sys:String x:Key="Calendar_Subtitle">Planifie tes séances et revois celles que tu as faites.</sys:String>
+    <sys:String x:Key="Calendar_Today">Aujourd'hui</sys:String>
+    <sys:String x:Key="Calendar_LegendPlanned">Prévue</sys:String>
+    <sys:String x:Key="Calendar_LegendDone">Faite</sys:String>
+    <sys:String x:Key="Calendar_LegendMissed">Manquée</sys:String>
+    <sys:String x:Key="Calendar_OneWorkout">✓ 1 séance</sys:String>
+    <!-- {0} number of workouts done that day -->
+    <sys:String x:Key="Calendar_ManyWorkouts">✓ {0} séances</sys:String>
+    <sys:String x:Key="Calendar_NothingPlanned">Rien de prévu ce jour-là.</sys:String>
+    <sys:String x:Key="Calendar_Planned">Séance prévue</sys:String>
+    <sys:String x:Key="Calendar_StatusDone">✓ Faite</sys:String>
+    <sys:String x:Key="Calendar_StatusUpcoming">Pas encore faite</sys:String>
+    <sys:String x:Key="Calendar_StatusMissed">Manquée</sys:String>
+    <sys:String x:Key="Calendar_Start">Commencer la séance</sys:String>
+    <sys:String x:Key="Calendar_RemovePlan">Retirer le plan</sys:String>
+    <sys:String x:Key="Calendar_PlanWorkout">Planifier une séance</sys:String>
+    <sys:String x:Key="Calendar_NoSavedWorkouts">Aucune séance enregistrée. Commence une séance vide sur la page Accueil et utilise « Enregistrer comme séance » pour la planifier ici.</sys:String>
+    <sys:String x:Key="Calendar_Plan">Planifier pour ce jour</sys:String>
+    <sys:String x:Key="Calendar_OnePlanHint">Une séance par jour. Planifier à nouveau remplace le plan.</sys:String>
+    <sys:String x:Key="Calendar_WorkoutsDone">Séances faites</sys:String>
+    <sys:String x:Key="Calendar_NothingDone">Aucune séance ce jour-là.</sys:String>
+    <sys:String x:Key="Error_CannotPlan">Ce jour ne peut plus être planifié : il est passé ou sa séance est déjà faite.</sys:String>
+    <sys:String x:Key="Error_WorkoutRunning">Une séance est déjà en cours. Termine-la d'abord (Accueil).</sys:String>
+
+    <!-- ===== Profile ===== -->
+    <sys:String x:Key="Profile_Subtitle">Tes informations. Tes objectifs quotidiens sont calculés à partir d'elles.</sys:String>
+    <sys:String x:Key="Profile_RemovePhoto">Retirer la photo</sys:String>
+    <sys:String x:Key="Profile_Body">Corps</sys:String>
+    <sys:String x:Key="Profile_UnitsHint">Les unités suivent ton choix dans les Paramètres.</sys:String>
+    <sys:String x:Key="Profile_WeightHint">Un nouveau poids actuel est aussi enregistré comme pesée du jour sur la page Progrès.</sys:String>
+    <sys:String x:Key="Profile_GoalAndTraining">Objectif et entraînement</sys:String>
+    <sys:String x:Key="Profile_Goal">Objectif principal</sys:String>
+    <sys:String x:Key="Profile_Experience">Expérience d'entraînement</sys:String>
+    <sys:String x:Key="Profile_Activity">Niveau d'activité</sys:String>
+    <sys:String x:Key="Profile_Preference">Préférence d'entraînement</sys:String>
+    <sys:String x:Key="Profile_Save">Enregistrer les modifications</sys:String>
+    <sys:String x:Key="Profile_Saved">Profil enregistré. Tes objectifs quotidiens sont mis à jour.</sys:String>
+    <sys:String x:Key="Profile_YourNumbers">Tes chiffres</sys:String>
+    <sys:String x:Key="Profile_Bmi">IMC</sys:String>
+    <sys:String x:Key="Profile_PreviewHint">Ces chiffres se mettent à jour pendant que tu tapes. Enregistre pour les utiliser partout.</sys:String>
+    <sys:String x:Key="Profile_PreviewInvalid">Saisis un âge, une taille et des poids valides pour voir tes chiffres.</sys:String>
+    <sys:String x:Key="Bmi_Underweight">Insuffisance pondérale</sys:String>
+    <sys:String x:Key="Bmi_Normal">Poids normal</sys:String>
+    <sys:String x:Key="Bmi_Overweight">Surpoids</sys:String>
+    <sys:String x:Key="Bmi_Obese">Obésité</sys:String>
+    <sys:String x:Key="Profile_ChangePassword">Changer le mot de passe</sys:String>
+    <sys:String x:Key="Profile_CurrentPassword">Mot de passe actuel</sys:String>
+    <sys:String x:Key="Profile_NewPassword">Nouveau mot de passe</sys:String>
+    <sys:String x:Key="Profile_ChangePasswordButton">Changer le mot de passe</sys:String>
+    <sys:String x:Key="Profile_PasswordChanged">Mot de passe changé.</sys:String>
+    <sys:String x:Key="Error_CurrentPassword">Le mot de passe actuel est incorrect.</sys:String>
+
+    <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings_Subtitle">Les changements sont enregistrés dès que tu cliques.</sys:String>
+    <sys:String x:Key="Settings_Theme">Thème</sys:String>
+    <sys:String x:Key="Theme_Dark">Sombre</sys:String>
+    <sys:String x:Key="Theme_Dark_Desc">Le thème par défaut. Reposant pour les yeux.</sys:String>
+    <sys:String x:Key="Theme_Light">Clair</sys:String>
+    <sys:String x:Key="Theme_Light_Desc">Lumineux et épuré, idéal en journée.</sys:String>
+    <sys:String x:Key="Theme_Performance">Performance</sys:String>
+    <sys:String x:Key="Theme_Performance_Desc">Noir avec un accent néon, style salle de sport.</sys:String>
+    <sys:String x:Key="Settings_Units">Unités</sys:String>
+    <sys:String x:Key="Settings_WeightUnit">Poids</sys:String>
+    <sys:String x:Key="Settings_HeightUnit">Taille</sys:String>
+    <sys:String x:Key="Settings_Kg">kg</sys:String>
+    <sys:String x:Key="Settings_Lbs">lbs</sys:String>
+    <sys:String x:Key="Settings_Cm">cm</sys:String>
+    <sys:String x:Key="Settings_In">in</sys:String>
+    <sys:String x:Key="Settings_UnitsHint">Tes données sont toujours stockées en kg et en cm : changer d'unité ne modifie jamais tes chiffres. Les pages utilisent la nouvelle unité la prochaine fois que tu les ouvres.</sys:String>
+    <sys:String x:Key="Settings_Language">Langue</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">Toute l'application change aussitôt. L'arabe s'affiche de droite à gauche.</sys:String>
+</ResourceDictionary>

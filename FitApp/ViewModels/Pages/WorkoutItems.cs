@@ -51,7 +51,7 @@ public class WorkoutSummaryRow
     public WorkoutSummaryRow(WorkoutSession session, bool useLbs)
     {
         // "Mon, 30 Nov 2026 · 18:05"
-        DateText = session.StartedAt.ToString("ddd, d MMM yyyy · HH:mm");
+        DateText = session.StartedAt.ToString("ddd, d MMM yyyy · HH:mm", AppServices.Language.Culture);
 
         // Total volume = reps × weight, added up over all sets (a common way to measure training load).
         double volumeKg = session.Sets.Sum(s => s.Reps * s.WeightKg);

@@ -14,7 +14,7 @@
         </Rectangle>
 
         <!-- Background video. Muted and looped from code-behind, so it behaves like a GIF. -->
-        <MediaElement x:Name="BackgroundVideo" Stretch="UniformToFill" IsMuted="True"
+        <MediaElement x:Name="BackgroundVideo" FlowDirection="LeftToRight" Stretch="UniformToFill" IsMuted="True"
                       LoadedBehavior="Manual" MediaEnded="BackgroundVideo_MediaEnded" />
 
         <!-- Dark layer on top of the video so the text stays readable -->

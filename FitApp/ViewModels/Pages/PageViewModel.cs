@@ -5,7 +5,6 @@ namespace FitApp.ViewModels.Pages;
 
 /// <summary>
 /// Base class for the seven sidebar pages. Gives each page a title.
-/// Pages that don't have their own View yet are drawn with PlaceholderView (see App.xaml).
 /// </summary>
 public abstract class PageViewModel : ObservableObject
 {
@@ -17,9 +16,3 @@ public abstract class PageViewModel : ObservableObject
 
     public string Title { get; }
 }
-
-// The pages below are empty for now. Each one gets its own View and logic
-// later, following the build order in the specification.
-
-/// <summary>Photo, body parameters, BMI, change password. (Build step 7)</summary>
-public class ProfileViewModel() : PageViewModel("Nav_Profile");

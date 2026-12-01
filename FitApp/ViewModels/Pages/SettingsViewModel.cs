@@ -1,3 +1,4 @@
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using FitApp.Models;
 using FitApp.Services;
@@ -5,23 +6,39 @@ using FitApp.Services;
 namespace FitApp.ViewModels.Pages;
 
 /// <summary>
-/// Settings page. For now only the theme can be changed; units and language come in build step 7.
+/// Settings page: theme, units and language. Every choice is applied and saved right away,
+/// so there is no Save button.
+///
+///  - Theme: swaps the color dictionary (ThemeService). Every screen updates immediately.
+///  - Units: kg/lbs and cm/in. The database always stores kg and cm; the pages only convert the
+///    numbers they show. Pages read the setting when they open, so the next page you open uses it.
+///  - Language: swaps the text dictionary (LanguageService). Arabic also mirrors the layout.
 /// </summary>
 public partial class SettingsViewModel : PageViewModel
 {
     private readonly AppSettings settings;
+    private readonly ShellViewModel shell;
 
-    public SettingsViewModel() : base("Nav_Settings")
+    /// <param name="shell">The main layout. After a language change it reopens this page in the new language.</param>
+    public SettingsViewModel(ShellViewModel shell) : base("Nav_Settings")
     {
+        this.shell = shell;
         settings = AppServices.Settings.Load();
-        selectedTheme = settings.Theme; // set the field directly so the theme isn't re-applied on load
+
+        // Set the fields directly (not the properties), so loading the page doesn't re-apply and re-save anything.
+        selectedTheme = settings.Theme;
+        selectedWeightUnit = settings.WeightUnit;
+        selectedHeightUnit = settings.HeightUnit;
+        selectedLanguage = settings.Language;
     }
+
+    // ==================== Theme ====================
 
     public List<ChoiceOption> ThemeOptions { get; } =
     [
-        new(AppTheme.Dark, LanguageService.Get("Theme_Dark"), LanguageService.Get("Theme_Dark_Desc")),
-        new(AppTheme.Light, LanguageService.Get("Theme_Light"), LanguageService.Get("Theme_Light_Desc")),
-        new(AppTheme.Performance, LanguageService.Get("Theme_Performance"), LanguageService.Get("Theme_Performance_Desc")),
+        ChoiceOption.FromKey(AppTheme.Dark, "Theme_Dark"),
+        ChoiceOption.FromKey(AppTheme.Light, "Theme_Light"),
+        ChoiceOption.FromKey(AppTheme.Performance, "Theme_Performance"),
     ];
 
     [ObservableProperty]
@@ -36,5 +53,47 @@ public partial class SettingsViewModel : PageViewModel
         AppServices.Theme.Apply(value);
         settings.Theme = value;
         AppServices.Settings.Save(settings);
+    }
+
+    // ==================== Units ====================
+
+    [ObservableProperty]
+    private WeightUnit selectedWeightUnit;
+
+    [ObservableProperty]
+    private HeightUnit selectedHeightUnit;
+
+    partial void OnSelectedWeightUnitChanged(WeightUnit value)
+    {
+        settings.WeightUnit = value;
+        AppServices.Settings.Save(settings);
+    }
+
+    partial void OnSelectedHeightUnitChanged(HeightUnit value)
+    {
+        settings.HeightUnit = value;
+        AppServices.Settings.Save(settings);
+    }
+
+    // ==================== Language ====================
+
+    [ObservableProperty]
+    private AppLanguage selectedLanguage;
+
+    /// <summary>Runs when one of the four language buttons is clicked.</summary>
+    partial void OnSelectedLanguageChanged(AppLanguage value)
+    {
+        // Already showing this language (e.g. the page was just rebuilt): nothing to do.
+        if (value == AppServices.Language.CurrentLanguage) return;
+
+        AppServices.Language.Apply(value);
+        settings.Language = value;
+        AppServices.Settings.Save(settings);
+
+        // Text written in the views ({DynamicResource ...}) changes by itself, but text the
+        // ViewModels built in code (titles, option cards) was made in the old language.
+        // So we open a fresh Settings page. BeginInvoke waits until the list box has finished
+        // handling the click, so we don't remove the page while it is still in use.
+        Application.Current.Dispatcher.BeginInvoke(() => shell.Navigate("Settings"));
     }
 }

@@ -1,0 +1,328 @@
+<!--
+    Turkish text for the whole app (Türkçe). Same keys as en.xaml.
+    "{0}" is replaced with a value in code (e.g. the user's name).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ===== General ===== -->
+    <sys:String x:Key="AppName">FitApp</sys:String>
+    <sys:String x:Key="Common_Next">İleri</sys:String>
+    <sys:String x:Key="Common_Back">Geri</sys:String>
+    <sys:String x:Key="Common_Password">Şifre</sys:String>
+    <sys:String x:Key="Disclaimer">FitApp'teki sayılar tahminidir ve tıbbi tavsiye değildir.</sys:String>
+
+    <!-- ===== Welcome screen ===== -->
+    <sys:String x:Key="Welcome_Slogan">Sıkı çalış. Daha iyi ol. Her gün.</sys:String>
+    <sys:String x:Key="Welcome_Start">Başla</sys:String>
+    <sys:String x:Key="Welcome_Login">Giriş yap</sys:String>
+    <sys:String x:Key="Welcome_AccountExists">Bu bilgisayarda zaten bir hesap var. Devam etmek için giriş yap.</sys:String>
+
+    <!-- ===== Login ===== -->
+    <sys:String x:Key="Login_Greeting">Tekrar hoş geldin, {0}</sys:String>
+    <sys:String x:Key="Login_Subtitle">Verilerini açmak için şifreni gir.</sys:String>
+    <sys:String x:Key="Login_WrongPassword">Yanlış şifre. Lütfen tekrar dene.</sys:String>
+
+    <!-- ===== Onboarding ===== -->
+    <sys:String x:Key="Onboarding_Progress">Adım {0} / {1}</sys:String>
+    <sys:String x:Key="Onboarding_PickOne">Lütfen bir seçenek seç.</sys:String>
+    <sys:String x:Key="Onboarding_Finish">Hesap oluştur</sys:String>
+    <sys:String x:Key="Onboarding_GoalQuestion">Ana hedefin nedir?</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle">Kas kazanmak</sys:String>
+    <sys:String x:Key="Goal_BuildMuscle_Desc">Küçük bir kalori fazlasıyla kas hacmi kazan.</sys:String>
+    <sys:String x:Key="Goal_GetStronger">Güçlenmek</sys:String>
+    <sys:String x:Key="Goal_GetStronger_Desc">Temel egzersizlerde daha ağır kaldır.</sys:String>
+    <sys:String x:Key="Goal_LoseWeight">Kilo vermek</sys:String>
+    <sys:String x:Key="Goal_LoseWeight_Desc">Kalori açığıyla yağ yak.</sys:String>
+    <sys:String x:Key="Goal_Recomposition">Rekompozisyon</sys:String>
+    <sys:String x:Key="Goal_Recomposition_Desc">Aynı anda yağ yak ve kas kazan.</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight">Kiloyu korumak</sys:String>
+    <sys:String x:Key="Goal_MaintainWeight_Desc">Mevcut kilonu koru.</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet">Beslenmemi düzeltmek</sys:String>
+    <sys:String x:Key="Goal_FixMyDiet_Desc">Daha iyi beslen ve yediklerini takip et.</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals">Öğünlerimi planlamak</sys:String>
+    <sys:String x:Key="Goal_PlanMyMeals_Desc">Öğün günlerini planla ve tekrar kullan.</sys:String>
+    <sys:String x:Key="Onboarding_ExperienceQuestion">Ne kadar antrenman deneyimin var?</sys:String>
+    <sys:String x:Key="Experience_Beginner">Başlangıç</sys:String>
+    <sys:String x:Key="Experience_Beginner_Desc">6 aydan az.</sys:String>
+    <sys:String x:Key="Experience_Intermediate">Orta seviye</sys:String>
+    <sys:String x:Key="Experience_Intermediate_Desc">6 ay ile 2 yıl arası.</sys:String>
+    <sys:String x:Key="Experience_Advanced">İleri seviye</sys:String>
+    <sys:String x:Key="Experience_Advanced_Desc">2 yıldan fazla.</sys:String>
+    <sys:String x:Key="Onboarding_ActivityQuestion">Günlük hayatta ne kadar aktifsin?</sys:String>
+    <sys:String x:Key="Activity_Sedentary">Hareketsiz</sys:String>
+    <sys:String x:Key="Activity_Sedentary_Desc">Masa başı iş, az ya da hiç egzersiz yok.</sys:String>
+    <sys:String x:Key="Activity_Light">Hafif</sys:String>
+    <sys:String x:Key="Activity_Light_Desc">Haftada 1-3 gün hafif egzersiz.</sys:String>
+    <sys:String x:Key="Activity_Moderate">Orta</sys:String>
+    <sys:String x:Key="Activity_Moderate_Desc">Haftada 3-5 gün egzersiz.</sys:String>
+    <sys:String x:Key="Activity_Active">Aktif</sys:String>
+    <sys:String x:Key="Activity_Active_Desc">Haftada 6-7 gün yoğun egzersiz.</sys:String>
+    <sys:String x:Key="Activity_VeryActive">Çok aktif</sys:String>
+    <sys:String x:Key="Activity_VeryActive_Desc">Fiziksel iş ya da günde iki antrenman.</sys:String>
+    <sys:String x:Key="Onboarding_BodyQuestion">Bize vücudundan bahset</sys:String>
+    <sys:String x:Key="Onboarding_BodyHint">Bunu günlük kalori ve makrolarını hesaplamak için kullanıyoruz.</sys:String>
+    <sys:String x:Key="Body_Sex">Cinsiyet</sys:String>
+    <sys:String x:Key="Body_Male">Erkek</sys:String>
+    <sys:String x:Key="Body_Female">Kadın</sys:String>
+    <sys:String x:Key="Body_Age">Yaş</sys:String>
+    <sys:String x:Key="Body_Height">Boy</sys:String>
+    <sys:String x:Key="Body_Weight">Mevcut kilo</sys:String>
+    <sys:String x:Key="Body_TargetWeight">Hedef kilo</sys:String>
+    <sys:String x:Key="Error_Age">Lütfen 13 ile 100 arasında bir yaş gir.</sys:String>
+    <sys:String x:Key="Error_Height">Lütfen geçerli bir boy gir (100-250 cm).</sys:String>
+    <sys:String x:Key="Error_Weight">Lütfen geçerli kilolar gir (30-300 kg).</sys:String>
+    <sys:String x:Key="Onboarding_PreferenceQuestion">Nasıl antrenman yapmak istiyorsun?</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts">Antrenmanlarımı kendim oluşturacağım</sys:String>
+    <sys:String x:Key="Preference_OwnWorkouts_Desc">Egzersizleri kendin seç.</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan">Benim için bir plan yap</sys:String>
+    <sys:String x:Key="Preference_GeneratedPlan_Desc">FitApp bir plan önerecek (sonraki bir sürümde).</sys:String>
+    <sys:String x:Key="Onboarding_RegisterTitle">Hesabını oluştur</sys:String>
+    <sys:String x:Key="Onboarding_RegisterHint">Verilerin bu bilgisayarda kalır. Şifre, onları bu bilgisayarı kullanan diğer kişilerden korur.</sys:String>
+    <sys:String x:Key="Register_Name">Adın</sys:String>
+    <sys:String x:Key="Register_ConfirmPassword">Şifreyi onayla</sys:String>
+    <sys:String x:Key="Register_Photo">Profil fotoğrafı (isteğe bağlı)</sys:String>
+    <sys:String x:Key="Register_ChoosePhoto">Fotoğraf seç</sys:String>
+    <sys:String x:Key="Error_Name">Lütfen adını gir.</sys:String>
+    <sys:String x:Key="Error_PasswordShort">Şifre en az 6 karakter olmalı.</sys:String>
+    <sys:String x:Key="Error_PasswordMismatch">Şifreler eşleşmiyor.</sys:String>
+
+    <!-- ===== Sidebar ===== -->
+    <sys:String x:Key="Nav_Home">Ana sayfa</sys:String>
+    <sys:String x:Key="Nav_Calendar">Takvim</sys:String>
+    <sys:String x:Key="Nav_Exercises">Egzersizler</sys:String>
+    <sys:String x:Key="Nav_Nutrition">Beslenme</sys:String>
+    <sys:String x:Key="Nav_Progress">İlerleme</sys:String>
+    <sys:String x:Key="Nav_Profile">Profil</sys:String>
+    <sys:String x:Key="Nav_Settings">Ayarlar</sys:String>
+    <sys:String x:Key="Nav_Logout">Çıkış yap</sys:String>
+
+    <!-- ===== Home ===== -->
+    <sys:String x:Key="Home_Greeting">Merhaba, {0}</sys:String>
+    <sys:String x:Key="Home_Subtitle">Bugün antrenmana hazır mısın?</sys:String>
+    <sys:String x:Key="Home_TodaysWorkout">Bugünün planı</sys:String>
+    <sys:String x:Key="Home_PlannedToday">Bugün için planlanan: {0}</sys:String>
+    <sys:String x:Key="Home_NothingPlanned">Bugün için plan yok. Antrenmanları Takvim'de planlayabilirsin.</sys:String>
+    <sys:String x:Key="Home_StartPlanned">Bugünün antrenmanını başlat</sys:String>
+    <sys:String x:Key="Home_OpenCalendar">Takvimi aç</sys:String>
+    <sys:String x:Key="Home_SavedWorkouts">Kayıtlı antrenmanlar</sys:String>
+    <sys:String x:Key="Home_NoSavedWorkouts">Henüz kayıtlı antrenman yok. Boş bir antrenman başlat ve egzersizlerini antrenman olarak kaydet.</sys:String>
+    <sys:String x:Key="Home_Start">Başlat</sys:String>
+    <sys:String x:Key="Home_Delete">Sil</sys:String>
+    <sys:String x:Key="Home_EmptyWorkout">Boş antrenman</sys:String>
+    <sys:String x:Key="Home_EmptyWorkoutHint">Antrenman sırasında kütüphaneden istediğin egzersizleri seç.</sys:String>
+    <sys:String x:Key="Home_StartEmpty">Boş antrenman başlat</sys:String>
+    <sys:String x:Key="Home_CaloriesToday">Bugünkü kalori</sys:String>
+    <sys:String x:Key="Home_WaterToday">Bugünkü su</sys:String>
+    <sys:String x:Key="Home_RecentWorkouts">Son antrenmanlar</sys:String>
+    <sys:String x:Key="Home_NoWorkoutsYet">Henüz antrenman yok. Biten antrenmanların ve notları burada görünür.</sys:String>
+    <sys:String x:Key="Error_PickWorkout">Lütfen listeden kayıtlı bir antrenman seç.</sys:String>
+
+    <!-- ===== Workout session ===== -->
+    <sys:String x:Key="Workout_Finish">Antrenmanı bitir</sys:String>
+    <sys:String x:Key="Workout_Discard">Vazgeç</sys:String>
+    <sys:String x:Key="Workout_DiscardQuestion">Bu antrenmandan vazgeçilsin mi? Girilen setler ve notlar kaydedilmeyecek.</sys:String>
+    <sys:String x:Key="Workout_HowTo">Her seti tekrar sayısı ve ağırlığıyla gir. Vücut ağırlığı egzersizlerinde ağırlığı boş bırak. Boş satırlar atlanır.</sys:String>
+    <sys:String x:Key="Workout_Set">Set</sys:String>
+    <sys:String x:Key="Workout_Reps">Tekrar</sys:String>
+    <sys:String x:Key="Workout_Weight">Ağırlık</sys:String>
+    <sys:String x:Key="Workout_AddSet">+ Set ekle</sys:String>
+    <sys:String x:Key="Workout_RemoveExercise">Kaldır</sys:String>
+    <sys:String x:Key="Workout_AddExercise">Egzersiz ekle</sys:String>
+    <sys:String x:Key="Workout_Notes">Notlar</sys:String>
+    <sys:String x:Key="Workout_NotesHint">Nasıl hissettirdi? Bir dahaki sefere neyi değiştirmek istiyorsun?</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplate">Antrenman olarak kaydet</sys:String>
+    <sys:String x:Key="Workout_SaveAsTemplateHint">Bu egzersiz listesini kaydeder, böylece Ana sayfada seçebilirsin. Var olan bir ad kullanmak o antrenmanı günceller.</sys:String>
+    <sys:String x:Key="Workout_TemplateName">Antrenman adı</sys:String>
+    <sys:String x:Key="Workout_SaveTemplate">Egzersiz listesini kaydet</sys:String>
+    <sys:String x:Key="Workout_TemplateSaved">Antrenman kaydedildi.</sys:String>
+    <!-- {0} minutes, {1} number of sets, {2} total volume, {3} kg or lbs -->
+    <sys:String x:Key="Workout_SummaryDetails">{0} dk · {1} set · {2:0} {3}</sys:String>
+    <!-- {0} exercise name, {1} set number -->
+    <sys:String x:Key="Error_Reps">{0}, set {1}: lütfen tekrar sayısını 1 ile 1000 arasında tam sayı olarak gir.</sys:String>
+    <sys:String x:Key="Error_SetWeight">{0}, set {1}: lütfen 0 ile 1000 arasında bir ağırlık gir ya da boş bırak.</sys:String>
+    <sys:String x:Key="Error_NoSets">Antrenmanı bitirmeden önce en az bir set gir.</sys:String>
+    <sys:String x:Key="Error_TemplateName">Lütfen antrenman için bir ad gir.</sys:String>
+    <sys:String x:Key="Error_TemplateEmpty">Önce en az bir egzersiz ekle.</sys:String>
+
+    <!-- ===== Exercises ===== -->
+    <sys:String x:Key="Muscle_Chest">Göğüs</sys:String>
+    <sys:String x:Key="Muscle_Back">Sırt</sys:String>
+    <sys:String x:Key="Muscle_Legs">Bacak</sys:String>
+    <sys:String x:Key="Muscle_Shoulders">Omuz</sys:String>
+    <sys:String x:Key="Muscle_Arms">Kol</sys:String>
+    <sys:String x:Key="Muscle_Core">Karın</sys:String>
+    <sys:String x:Key="Exercises_Search">Egzersiz ara</sys:String>
+    <sys:String x:Key="Exercises_NoVideo">Henüz video yok</sys:String>
+    <sys:String x:Key="Exercises_Technique">Teknik</sys:String>
+    <sys:String x:Key="Exercises_Tips">Önemli ipuçları</sys:String>
+    <sys:String x:Key="Exercises_Mistakes">Sık yapılan hatalar</sys:String>
+    <sys:String x:Key="Exercises_CustomTag">· Özel</sys:String>
+    <sys:String x:Key="Exercises_Delete">Sil</sys:String>
+    <sys:String x:Key="Exercises_CantDelete">Bu egzersiz kayıtlı bir antrenmanda ya da girilmiş bir antrenmanda kullanılıyor, bu yüzden silinemez.</sys:String>
+    <sys:String x:Key="Exercises_AddCustom">Özel egzersiz ekle</sys:String>
+    <sys:String x:Key="Exercises_CustomHint">Özel egzersizlerin videosu yoktur. Teknik, ipuçları ve hatalar isteğe bağlıdır: her satıra bir tane yaz.</sys:String>
+    <sys:String x:Key="Exercises_Name">Ad</sys:String>
+    <sys:String x:Key="Exercises_MuscleGroup">Kas grubu</sys:String>
+    <sys:String x:Key="Exercises_StepsInput">Teknik adımları</sys:String>
+    <sys:String x:Key="Exercises_TipsInput">Önemli ipuçları</sys:String>
+    <sys:String x:Key="Exercises_MistakesInput">Sık yapılan hatalar</sys:String>
+    <sys:String x:Key="Exercises_Save">Egzersizi kaydet</sys:String>
+    <sys:String x:Key="Error_ExerciseName">Lütfen egzersiz için bir ad gir.</sys:String>
+    <sys:String x:Key="Error_ExerciseExists">Bu adda bir egzersiz zaten var.</sys:String>
+
+    <!-- ===== Nutrition ===== -->
+    <sys:String x:Key="Nutrition_Today">Bugün</sys:String>
+    <sys:String x:Key="Nutrition_TodayButton">Bugüne git</sys:String>
+    <sys:String x:Key="Nutrition_DailyTargets">Günlük hedefler</sys:String>
+    <!-- {0} BMR, {1} activity factor, {2} TDEE, {3} goal adjustment in % -->
+    <sys:String x:Key="Nutrition_HowCalculated">BMR {0:0} kcal × aktivite {1} = {2:0} kcal (TDEE), hedefine göre {3:+0;-0;0} % ayarlandı.</sys:String>
+    <sys:String x:Key="Nutrition_Calories">Kalori</sys:String>
+    <sys:String x:Key="Nutrition_Protein">Protein</sys:String>
+    <sys:String x:Key="Nutrition_Fat">Yağ</sys:String>
+    <sys:String x:Key="Nutrition_Carbs">Karbonhidrat</sys:String>
+    <sys:String x:Key="Nutrition_Kcal">{0:0} kcal</sys:String>
+    <sys:String x:Key="Nutrition_EntryDetails">{0:0} g · P {1:0} g · Y {2:0} g · K {3:0} g</sys:String>
+    <sys:String x:Key="Nutrition_NoFoods">Henüz bir şey eklenmedi.</sys:String>
+    <sys:String x:Key="Meal_Breakfast">Kahvaltı</sys:String>
+    <sys:String x:Key="Meal_Lunch">Öğle yemeği</sys:String>
+    <sys:String x:Key="Meal_Dinner">Akşam yemeği</sys:String>
+    <sys:String x:Key="Meal_Snack">Ara öğünler</sys:String>
+    <sys:String x:Key="Nutrition_AddFood">Besin ekle</sys:String>
+    <sys:String x:Key="Nutrition_Search">Besin ara</sys:String>
+    <sys:String x:Key="Nutrition_Grams">Miktar (g)</sys:String>
+    <sys:String x:Key="Nutrition_Meal">Öğün</sys:String>
+    <sys:String x:Key="Nutrition_PickFood">Listeden bir besin seç.</sys:String>
+    <sys:String x:Key="Nutrition_Preview">{0:0} g = {1:0} kcal · P {2:0.#} g · Y {3:0.#} g · K {4:0.#} g</sys:String>
+    <sys:String x:Key="Nutrition_Vitamins">C vitamini {0:0.#} mg · Demir {1:0.#} mg · Kalsiyum {2:0} mg · D vitamini {3:0.#} µg</sys:String>
+    <sys:String x:Key="Nutrition_CustomFood">Özel besin ekle</sys:String>
+    <sys:String x:Key="Nutrition_CustomFoodHint">Ambalajda yazdığı gibi 100 g için değerler.</sys:String>
+    <sys:String x:Key="Nutrition_FoodName">Ad</sys:String>
+    <sys:String x:Key="Nutrition_KcalPer100">kcal</sys:String>
+    <sys:String x:Key="Nutrition_ProteinPer100">Protein (g)</sys:String>
+    <sys:String x:Key="Nutrition_FatPer100">Yağ (g)</sys:String>
+    <sys:String x:Key="Nutrition_CarbsPer100">Karbonhidrat (g)</sys:String>
+    <sys:String x:Key="Nutrition_SaveFood">Besini kaydet</sys:String>
+    <sys:String x:Key="Nutrition_Water">Su</sys:String>
+    <sys:String x:Key="Nutrition_MealPlans">Öğün planları</sys:String>
+    <sys:String x:Key="Nutrition_MealPlansHint">Bu günü şablon olarak kaydet, sonra tek tıkla başka bir güne ekle.</sys:String>
+    <sys:String x:Key="Nutrition_PlanName">Plan adı</sys:String>
+    <sys:String x:Key="Nutrition_SavePlan">Bu günü kaydet</sys:String>
+    <sys:String x:Key="Nutrition_ApplyPlan">Bu güne ekle</sys:String>
+    <sys:String x:Key="Nutrition_DeletePlan">Sil</sys:String>
+    <sys:String x:Key="Nutrition_PlanSaved">Öğün planı kaydedildi.</sys:String>
+    <sys:String x:Key="Nutrition_PlanApplied">Öğün planı bu güne eklendi.</sys:String>
+    <sys:String x:Key="Error_PickFood">Lütfen listeden bir besin seç.</sys:String>
+    <sys:String x:Key="Error_Grams">Lütfen 1 ile 5000 g arasında bir miktar gir.</sys:String>
+    <sys:String x:Key="Error_FoodName">Lütfen besin için bir ad gir.</sys:String>
+    <sys:String x:Key="Error_FoodValues">Lütfen 100 g için geçerli değerler gir (en fazla 900 kcal ve protein + yağ + karbonhidrat en fazla 100 g).</sys:String>
+    <sys:String x:Key="Error_PlanName">Lütfen öğün planı için bir ad gir.</sys:String>
+    <sys:String x:Key="Error_PlanEmptyDay">Bu günde henüz besin yok, kaydedilecek bir şey yok.</sys:String>
+    <sys:String x:Key="Error_PickPlan">Lütfen listeden bir öğün planı seç.</sys:String>
+
+    <!-- ===== Progress ===== -->
+    <sys:String x:Key="Progress_Subtitle">Kilonun, antrenmanının ve beslenmenin nasıl değiştiği.</sys:String>
+    <sys:String x:Key="Progress_Weight">Kilo</sys:String>
+    <sys:String x:Key="Progress_TargetWeight">Hedef kilo</sys:String>
+    <!-- {0} current weight, {1} target weight, {2} difference, {3} kg or lbs -->
+    <sys:String x:Key="Progress_WeightSummary">Şu an {0:0.0} {3} · hedef {1:0.0} {3} · kalan {2:0.0} {3}</sys:String>
+    <sys:String x:Key="Progress_LogWeight">Bugünkü kilo</sys:String>
+    <sys:String x:Key="Progress_SaveWeight">Kaydet</sys:String>
+    <sys:String x:Key="Progress_LogWeightHint">Günde bir tartım. Bugün tekrar kaydetmek bugünkü değeri değiştirir. Beslenme hedeflerin de güncellenir.</sys:String>
+    <sys:String x:Key="Progress_Last7">Son 7 gün</sys:String>
+    <sys:String x:Key="Progress_Last30">Son 30 gün</sys:String>
+    <sys:String x:Key="Progress_MuscleFocus">Kas odağı</sys:String>
+    <sys:String x:Key="Progress_MuscleFocusHint">En çok set yapılan kas grupları.</sys:String>
+    <sys:String x:Key="Progress_NoSets">Bu dönemde henüz set girilmedi.</sys:String>
+    <sys:String x:Key="Progress_Sets">set</sys:String>
+    <!-- {0} number of sets, {1} share in % -->
+    <sys:String x:Key="Progress_MuscleDetails">{0} set · %{1:0}</sys:String>
+    <sys:String x:Key="Progress_WorkoutHistory">Antrenman geçmişi</sys:String>
+    <sys:String x:Key="Progress_Workouts">Antrenmanlar</sys:String>
+    <sys:String x:Key="Progress_TotalTime">Toplam süre</sys:String>
+    <sys:String x:Key="Progress_AverageTime">Ortalama antrenman</sys:String>
+    <sys:String x:Key="Progress_TotalVolume">Toplam hacim</sys:String>
+    <sys:String x:Key="Progress_NoWorkouts">Bu dönemde henüz antrenman yok.</sys:String>
+    <sys:String x:Key="Progress_CalorieHistory">Kalori geçmişi</sys:String>
+    <sys:String x:Key="Progress_Eaten">Alınan</sys:String>
+    <sys:String x:Key="Progress_CalorieTarget">Günlük hedef</sys:String>
+    <!-- {0} average kcal, {1} days with food logged, {2} days in the period, {3} target kcal -->
+    <sys:String x:Key="Progress_CalorieSummary">Besin girilen {1}/{2} günde ortalama {0:N0} kcal · hedef {3:N0} kcal</sys:String>
+    <!-- {0} target kcal -->
+    <sys:String x:Key="Progress_NoCalories">Bu dönemde henüz besin girilmedi · hedef {0:N0} kcal</sys:String>
+    <sys:String x:Key="Error_LogWeight">Lütfen 20 ile 400 kg (44 ile 880 lbs) arasında bir kilo gir.</sys:String>
+
+    <!-- ===== Calendar ===== -->
+    <sys:String x:Key="Calendar_Subtitle">Antrenmanlarını planla ve yaptıklarına geri dön.</sys:String>
+    <sys:String x:Key="Calendar_Today">Bugün</sys:String>
+    <sys:String x:Key="Calendar_LegendPlanned">Planlandı</sys:String>
+    <sys:String x:Key="Calendar_LegendDone">Yapıldı</sys:String>
+    <sys:String x:Key="Calendar_LegendMissed">Kaçırıldı</sys:String>
+    <sys:String x:Key="Calendar_OneWorkout">✓ 1 antrenman</sys:String>
+    <!-- {0} number of workouts done that day -->
+    <sys:String x:Key="Calendar_ManyWorkouts">✓ {0} antrenman</sys:String>
+    <sys:String x:Key="Calendar_NothingPlanned">Bu gün için plan yok.</sys:String>
+    <sys:String x:Key="Calendar_Planned">Planlanan antrenman</sys:String>
+    <sys:String x:Key="Calendar_StatusDone">✓ Yapıldı</sys:String>
+    <sys:String x:Key="Calendar_StatusUpcoming">Henüz yapılmadı</sys:String>
+    <sys:String x:Key="Calendar_StatusMissed">Kaçırıldı</sys:String>
+    <sys:String x:Key="Calendar_Start">Antrenmanı başlat</sys:String>
+    <sys:String x:Key="Calendar_RemovePlan">Planı kaldır</sys:String>
+    <sys:String x:Key="Calendar_PlanWorkout">Antrenman planla</sys:String>
+    <sys:String x:Key="Calendar_NoSavedWorkouts">Henüz kayıtlı antrenman yok. Ana sayfada boş bir antrenman başlat ve burada planlamak için "Antrenman olarak kaydet"i kullan.</sys:String>
+    <sys:String x:Key="Calendar_Plan">Bu gün için planla</sys:String>
+    <sys:String x:Key="Calendar_OnePlanHint">Günde bir antrenman. Tekrar planlamak planı değiştirir.</sys:String>
+    <sys:String x:Key="Calendar_WorkoutsDone">Yapılan antrenmanlar</sys:String>
+    <sys:String x:Key="Calendar_NothingDone">Bu günde antrenman yok.</sys:String>
+    <sys:String x:Key="Error_CannotPlan">Bu gün artık planlanamaz: geçmişte kaldı ya da antrenmanı zaten yapıldı.</sys:String>
+    <sys:String x:Key="Error_WorkoutRunning">Zaten devam eden bir antrenman var. Önce onu bitir (Ana sayfa).</sys:String>
+
+    <!-- ===== Profile ===== -->
+    <sys:String x:Key="Profile_Subtitle">Bilgilerin. Günlük hedeflerin bunlardan hesaplanır.</sys:String>
+    <sys:String x:Key="Profile_RemovePhoto">Fotoğrafı kaldır</sys:String>
+    <sys:String x:Key="Profile_Body">Vücut</sys:String>
+    <sys:String x:Key="Profile_UnitsHint">Birimler Ayarlar'daki seçimini izler.</sys:String>
+    <sys:String x:Key="Profile_WeightHint">Yeni bir mevcut kilo, İlerleme sayfasında bugünkü tartım olarak da kaydedilir.</sys:String>
+    <sys:String x:Key="Profile_GoalAndTraining">Hedef ve antrenman</sys:String>
+    <sys:String x:Key="Profile_Goal">Ana hedef</sys:String>
+    <sys:String x:Key="Profile_Experience">Antrenman deneyimi</sys:String>
+    <sys:String x:Key="Profile_Activity">Aktivite seviyesi</sys:String>
+    <sys:String x:Key="Profile_Preference">Antrenman tercihi</sys:String>
+    <sys:String x:Key="Profile_Save">Değişiklikleri kaydet</sys:String>
+    <sys:String x:Key="Profile_Saved">Profil kaydedildi. Günlük hedeflerin güncellendi.</sys:String>
+    <sys:String x:Key="Profile_YourNumbers">Sayıların</sys:String>
+    <sys:String x:Key="Profile_Bmi">VKİ</sys:String>
+    <sys:String x:Key="Profile_PreviewHint">Bu sayılar sen yazarken güncellenir. Her yerde kullanmak için kaydet.</sys:String>
+    <sys:String x:Key="Profile_PreviewInvalid">Sayılarını görmek için geçerli bir yaş, boy ve kilo gir.</sys:String>
+    <sys:String x:Key="Bmi_Underweight">Zayıf</sys:String>
+    <sys:String x:Key="Bmi_Normal">Normal kilo</sys:String>
+    <sys:String x:Key="Bmi_Overweight">Fazla kilolu</sys:String>
+    <sys:String x:Key="Bmi_Obese">Obez</sys:String>
+    <sys:String x:Key="Profile_ChangePassword">Şifreyi değiştir</sys:String>
+    <sys:String x:Key="Profile_CurrentPassword">Mevcut şifre</sys:String>
+    <sys:String x:Key="Profile_NewPassword">Yeni şifre</sys:String>
+    <sys:String x:Key="Profile_ChangePasswordButton">Şifreyi değiştir</sys:String>
+    <sys:String x:Key="Profile_PasswordChanged">Şifre değiştirildi.</sys:String>
+    <sys:String x:Key="Error_CurrentPassword">Mevcut şifre yanlış.</sys:String>
+
+    <!-- ===== Settings ===== -->
+    <sys:String x:Key="Settings_Subtitle">Değişiklikler tıkladığın anda kaydedilir.</sys:String>
+    <sys:String x:Key="Settings_Theme">Tema</sys:String>
+    <sys:String x:Key="Theme_Dark">Koyu</sys:String>
+    <sys:String x:Key="Theme_Dark_Desc">Varsayılan tema. Gözü yormaz.</sys:String>
+    <sys:String x:Key="Theme_Light">Açık</sys:String>
+    <sys:String x:Key="Theme_Light_Desc">Parlak ve sade, gündüz için iyi.</sys:String>
+    <sys:String x:Key="Theme_Performance">Performans</sys:String>
+    <sys:String x:Key="Theme_Performance_Desc">Neon vurgulu siyah, spor salonu tarzı.</sys:String>
+    <sys:String x:Key="Settings_Units">Birimler</sys:String>
+    <sys:String x:Key="Settings_WeightUnit">Kilo</sys:String>
+    <sys:String x:Key="Settings_HeightUnit">Boy</sys:String>
+    <sys:String x:Key="Settings_Kg">kg</sys:String>
+    <sys:String x:Key="Settings_Lbs">lbs</sys:String>
+    <sys:String x:Key="Settings_Cm">cm</sys:String>
+    <sys:String x:Key="Settings_In">in</sys:String>
+    <sys:String x:Key="Settings_UnitsHint">Verilerin her zaman kg ve cm olarak saklanır, bu yüzden birim değiştirmek sayılarını asla değiştirmez. Sayfalar yeni birimi bir sonraki açılışta kullanır.</sys:String>
+    <sys:String x:Key="Settings_Language">Dil</sys:String>
+    <sys:String x:Key="Settings_LanguageHint">Tüm uygulama hemen değişir. Arapça sağdan sola gösterilir.</sys:String>
+</ResourceDictionary>
