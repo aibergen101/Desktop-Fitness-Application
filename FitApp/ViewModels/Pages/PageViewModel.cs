@@ -21,9 +21,6 @@ public abstract class PageViewModel : ObservableObject
 // The pages below are empty for now. Each one gets its own View and logic
 // later, following the build order in the specification.
 
-/// <summary>Nutrition: daily targets, meals, water tracker. (Build step 3)</summary>
-public class NutritionViewModel() : PageViewModel("Nav_Nutrition");
-
 /// <summary>Exercise library with technique videos. (Build step 4)</summary>
 public class ExercisesViewModel() : PageViewModel("Nav_Exercises");
 

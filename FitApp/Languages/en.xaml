@@ -103,6 +103,55 @@
     <sys:String x:Key="Home_Greeting">Hi, {0}</sys:String>
     <sys:String x:Key="Home_Subtitle">Ready to train today?</sys:String>
 
+    <!-- ===== Nutrition ===== -->
+    <sys:String x:Key="Nutrition_Today">Today</sys:String>
+    <sys:String x:Key="Nutrition_TodayButton">Go to today</sys:String>
+    <sys:String x:Key="Nutrition_DailyTargets">Daily targets</sys:String>
+    <!-- {0} BMR, {1} activity factor, {2} TDEE, {3} goal adjustment in % -->
+    <sys:String x:Key="Nutrition_HowCalculated">BMR {0:0} kcal × activity {1} = {2:0} kcal (TDEE), adjusted for your goal by {3:+0;-0;0} %.</sys:String>
+    <sys:String x:Key="Nutrition_Calories">Calories</sys:String>
+    <sys:String x:Key="Nutrition_Protein">Protein</sys:String>
+    <sys:String x:Key="Nutrition_Fat">Fat</sys:String>
+    <sys:String x:Key="Nutrition_Carbs">Carbs</sys:String>
+    <sys:String x:Key="Nutrition_Kcal">{0:0} kcal</sys:String>
+    <sys:String x:Key="Nutrition_EntryDetails">{0:0} g · P {1:0} g · F {2:0} g · C {3:0} g</sys:String>
+    <sys:String x:Key="Nutrition_NoFoods">Nothing added yet.</sys:String>
+    <sys:String x:Key="Meal_Breakfast">Breakfast</sys:String>
+    <sys:String x:Key="Meal_Lunch">Lunch</sys:String>
+    <sys:String x:Key="Meal_Dinner">Dinner</sys:String>
+    <sys:String x:Key="Meal_Snack">Snacks</sys:String>
+    <sys:String x:Key="Nutrition_AddFood">Add food</sys:String>
+    <sys:String x:Key="Nutrition_Search">Search foods</sys:String>
+    <sys:String x:Key="Nutrition_Grams">Amount (g)</sys:String>
+    <sys:String x:Key="Nutrition_Meal">Meal</sys:String>
+    <sys:String x:Key="Nutrition_PickFood">Pick a food from the list.</sys:String>
+    <sys:String x:Key="Nutrition_Preview">{0:0} g = {1:0} kcal · P {2:0.#} g · F {3:0.#} g · C {4:0.#} g</sys:String>
+    <sys:String x:Key="Nutrition_Vitamins">Vitamin C {0:0.#} mg · Iron {1:0.#} mg · Calcium {2:0} mg · Vitamin D {3:0.#} µg</sys:String>
+    <sys:String x:Key="Nutrition_CustomFood">Add custom food</sys:String>
+    <sys:String x:Key="Nutrition_CustomFoodHint">Values per 100 g, as written on the package.</sys:String>
+    <sys:String x:Key="Nutrition_FoodName">Name</sys:String>
+    <sys:String x:Key="Nutrition_KcalPer100">kcal</sys:String>
+    <sys:String x:Key="Nutrition_ProteinPer100">Protein (g)</sys:String>
+    <sys:String x:Key="Nutrition_FatPer100">Fat (g)</sys:String>
+    <sys:String x:Key="Nutrition_CarbsPer100">Carbs (g)</sys:String>
+    <sys:String x:Key="Nutrition_SaveFood">Save food</sys:String>
+    <sys:String x:Key="Nutrition_Water">Water</sys:String>
+    <sys:String x:Key="Nutrition_MealPlans">Meal plans</sys:String>
+    <sys:String x:Key="Nutrition_MealPlansHint">Save this day as a template, then add it to any other day with one click.</sys:String>
+    <sys:String x:Key="Nutrition_PlanName">Plan name</sys:String>
+    <sys:String x:Key="Nutrition_SavePlan">Save this day</sys:String>
+    <sys:String x:Key="Nutrition_ApplyPlan">Add to this day</sys:String>
+    <sys:String x:Key="Nutrition_DeletePlan">Delete</sys:String>
+    <sys:String x:Key="Nutrition_PlanSaved">Meal plan saved.</sys:String>
+    <sys:String x:Key="Nutrition_PlanApplied">Meal plan added to this day.</sys:String>
+    <sys:String x:Key="Error_PickFood">Please pick a food from the list.</sys:String>
+    <sys:String x:Key="Error_Grams">Please enter an amount between 1 and 5000 g.</sys:String>
+    <sys:String x:Key="Error_FoodName">Please enter a name for the food.</sys:String>
+    <sys:String x:Key="Error_FoodValues">Please enter valid values per 100 g (at most 900 kcal, and protein + fat + carbs at most 100 g).</sys:String>
+    <sys:String x:Key="Error_PlanName">Please enter a name for the meal plan.</sys:String>
+    <sys:String x:Key="Error_PlanEmptyDay">This day has no foods yet, so there is nothing to save.</sys:String>
+    <sys:String x:Key="Error_PickPlan">Please pick a meal plan from the list.</sys:String>
+
     <!-- ===== Settings ===== -->
     <sys:String x:Key="Settings_Theme">Theme</sys:String>
     <sys:String x:Key="Theme_Dark">Dark</sys:String>

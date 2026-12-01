@@ -21,7 +21,8 @@ FitApp/
 ├── Models/       entity classes, one per database table (14 tables) + Enums.cs
 ├── Data/         AppDbContext, DatabaseInitializer (seeding), foods.json, exercises.json
 ├── Services/     AuthService (PBKDF2), NavigationService, ThemeService, LanguageService,
-│                 SettingsService, UnitConverter, AppServices (shared instances)
+│                 SettingsService, UnitConverter, NutritionCalculator (formulas),
+│                 NutritionService (food log, water, meal plans), AppServices (shared instances)
 ├── ViewModels/   one ViewModel per screen; Pages/ holds the seven sidebar pages
 ├── Views/        the XAML for each screen; Pages/ holds the sidebar pages
 ├── Converters/   small XAML helpers (e.g. show a panel only on its onboarding step)
@@ -41,8 +42,25 @@ After login, `ShellViewModel` does the same for the sidebar pages with its `Curr
 
 1. ✅ Project skeleton: database models, seed data, navigation, themes
 2. ✅ Welcome screen, onboarding, registration and login
-3. Nutrition page and calculator
+3. ✅ Nutrition page and calculator
 4. Exercise library and workout session with notes
 5. Progress charts
 6. Calendar
 7. Profile and settings: units and languages
+
+## Nutrition calculation
+
+All formulas are in `Services/NutritionCalculator.cs` (pure maths, no database or UI):
+
+| Step | Formula |
+|---|---|
+| BMR (Mifflin-St Jeor) | 10·weight + 6.25·height − 5·age + 5 (male) / −161 (female) |
+| TDEE | BMR × activity factor (1.2 / 1.375 / 1.55 / 1.725 / 1.9) |
+| Calorie target | TDEE +10 % build muscle, +5 % stronger, −20 % lose weight, −10 % recomposition, ±0 maintain; "fix my diet" / "plan my meals" use the target weight (−15 % / +10 % / ±0) |
+| Protein | 2.2 g/kg in a calorie deficit, otherwise 1.8 g/kg |
+| Fat | 0.9 g/kg |
+| Carbs | the calories left: (target − protein·4 − fat·9) / 4 |
+| Water | 35 ml/kg, rounded to 50 ml |
+
+Example: man, 25 years, 180 cm, 80 kg, moderate activity, build muscle →
+BMR 1805 kcal, TDEE 2798 kcal, target 3078 kcal, 144 g protein, 72 g fat, 463 g carbs, 2800 ml water.
