@@ -1,0 +1,190 @@
+<!--
+    Exercises page (DataContext = ExercisesViewModel).
+
+    Layout:
+      ┌ Title ───────────────────────────────────────────────────────┐
+      │ Search                 │ Video (or placeholder)              │
+      │ Chest                  │ Name · muscle group                 │
+      │   Bench press          │ Technique (numbered steps)          │
+      │   Push-up              │ Key tips                            │
+      │ Back ...               │ Common mistakes                     │
+      │ [Add custom exercise]  │                                     │
+      └──────────────────────────────────────────────────────────────┘
+-->
+<UserControl x:Class="FitApp.Views.Pages.ExercisesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource TitleText}" Margin="0,0,0,20" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Left: search, grouped list, custom exercise form ===== -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Text="{DynamicResource Exercises_Search}" Style="{StaticResource LabelText}" Margin="0,0,0,4" />
+                    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" />
+
+                    <!-- One block per muscle group; inside it one button per exercise -->
+                    <ItemsControl ItemsSource="{Binding Sections}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,8,0,0">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"
+                                               Foreground="{DynamicResource AccentBrush}" Margin="14,0,0,2" />
+                                    <ItemsControl ItemsSource="{Binding Exercises}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <!-- The sidebar style, in its own group, so the clicked exercise stays highlighted -->
+                                                <RadioButton Content="{Binding Name}" Style="{StaticResource NavButton}" GroupName="ExerciseList"
+                                                             Command="{Binding DataContext.SelectExerciseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                             CommandParameter="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Custom exercise: the button opens and closes the form under it -->
+                    <Button Content="{DynamicResource Exercises_AddCustom}" Command="{Binding ToggleCustomFormCommand}"
+                            Style="{StaticResource SecondaryButton}" Margin="0,16,0,0" />
+                    <Border Style="{StaticResource Card}" Margin="0,8,0,0"
+                            Visibility="{Binding IsCustomFormOpen, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Exercises_CustomHint}" Style="{StaticResource SubtitleText}" FontSize="12" />
+
+                            <TextBlock Text="{DynamicResource Exercises_Name}" Style="{StaticResource LabelText}" />
+                            <TextBox Text="{Binding CustomName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" />
+
+                            <!-- Muscle group: six pills that act as one choice -->
+                            <TextBlock Text="{DynamicResource Exercises_MuscleGroup}" Style="{StaticResource LabelText}" />
+                            <WrapPanel>
+                                <RadioButton Content="{DynamicResource Muscle_Chest}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Chest}" />
+                                <RadioButton Content="{DynamicResource Muscle_Back}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Back}" />
+                                <RadioButton Content="{DynamicResource Muscle_Legs}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Legs}" />
+                                <RadioButton Content="{DynamicResource Muscle_Shoulders}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Shoulders}" />
+                                <RadioButton Content="{DynamicResource Muscle_Arms}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Arms}" />
+                                <RadioButton Content="{DynamicResource Muscle_Core}" GroupName="CustomGroup" Style="{StaticResource TogglePill}" Margin="0,0,6,6"
+                                             IsChecked="{Binding CustomGroup, Converter={StaticResource EnumEquals}, ConverterParameter=Core}" />
+                            </WrapPanel>
+
+                            <!-- Optional texts: one step / tip / mistake per line (Enter starts a new line) -->
+                            <TextBlock Text="{DynamicResource Exercises_StepsInput}" Style="{StaticResource LabelText}" />
+                            <TextBox Text="{Binding CustomSteps, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"
+                                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" />
+                            <TextBlock Text="{DynamicResource Exercises_TipsInput}" Style="{StaticResource LabelText}" />
+                            <TextBox Text="{Binding CustomTips, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"
+                                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="50" />
+                            <TextBlock Text="{DynamicResource Exercises_MistakesInput}" Style="{StaticResource LabelText}" />
+                            <TextBox Text="{Binding CustomMistakes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"
+                                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="50" />
+
+                            <Button Content="{DynamicResource Exercises_Save}" Command="{Binding SaveCustomExerciseCommand}"
+                                    Style="{StaticResource PrimaryButton}" Margin="0,12,0,0" />
+                            <TextBlock Text="{Binding CustomError}" Style="{StaticResource ErrorText}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Right: the selected exercise ===== -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Margin="0,0,12,0">
+
+                    <!-- Video area, 16:9. The placeholder is drawn first; the video covers it when there is one. -->
+                    <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="12" Height="300" ClipToBounds="True">
+                        <Grid>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="▶" FontSize="40" HorizontalAlignment="Center" Foreground="{DynamicResource SubtleTextBrush}" />
+                                <TextBlock Text="{DynamicResource Exercises_NoVideo}" Style="{StaticResource SubtitleText}" Margin="0,6,0,0" />
+                            </StackPanel>
+
+                            <!--
+                                Looping technique video. NotifyOnTargetUpdated lets the code-behind start the clip
+                                every time a new exercise (and so a new Source) is selected. The muted clip loops like a GIF.
+                            -->
+                            <MediaElement x:Name="TechniqueVideo" Stretch="Uniform" IsMuted="True" LoadedBehavior="Manual"
+                                          Source="{Binding Selected.VideoUri, NotifyOnTargetUpdated=True}"
+                                          Binding.TargetUpdated="TechniqueVideo_TargetUpdated"
+                                          MediaEnded="TechniqueVideo_MediaEnded"
+                                          Visibility="{Binding Selected.HasVideo, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Name, muscle group and a "custom" tag -->
+                    <DockPanel Margin="0,16,0,0">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Exercises_Delete}" Command="{Binding DeleteSelectedCommand}"
+                                Style="{StaticResource SmallButton}" VerticalAlignment="Center"
+                                Visibility="{Binding Selected.IsCustom, Converter={StaticResource BoolToVisibility}}" />
+                        <StackPanel>
+                            <TextBlock Text="{Binding Selected.Name}" Style="{StaticResource TitleText}" FontSize="24" />
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Selected.Group}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                <TextBlock Text="{DynamicResource Exercises_CustomTag}" Foreground="{DynamicResource SubtleTextBrush}" Margin="8,0,0,0"
+                                           Visibility="{Binding Selected.IsCustom, Converter={StaticResource BoolToVisibility}}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock Text="{Binding DeleteMessage}" Style="{StaticResource ErrorText}" />
+
+                    <!-- Technique, tips and mistakes. Each list is a simple ItemsControl of text lines. -->
+                    <Border Style="{StaticResource Card}" Margin="0,16,0,0"
+                            Visibility="{Binding Selected.HasSteps, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Exercises_Technique}" Style="{StaticResource CardTitle}" />
+                            <ItemsControl ItemsSource="{Binding Selected.Steps}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3" Foreground="{DynamicResource TextBrush}" FontSize="14" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <UniformGrid Columns="2" Margin="0,12,0,0">
+                        <Border Style="{StaticResource Card}" Margin="0,0,6,0"
+                                Visibility="{Binding Selected.HasTips, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Exercises_Tips}" Style="{StaticResource CardTitle}" Foreground="{DynamicResource SuccessBrush}" />
+                                <ItemsControl ItemsSource="{Binding Selected.Tips}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3" Foreground="{DynamicResource TextBrush}" FontSize="14" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="6,0,0,0"
+                                Visibility="{Binding Selected.HasMistakes, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Exercises_Mistakes}" Style="{StaticResource CardTitle}" Foreground="{DynamicResource ErrorBrush}" />
+                                <ItemsControl ItemsSource="{Binding Selected.Mistakes}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3" Foreground="{DynamicResource TextBrush}" FontSize="14" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,161 @@
+<!--
+    Workout session (DataContext = WorkoutSessionViewModel). Opened from the Home page.
+
+    Layout:
+      ┌ Push day                                  ⏱ 12:34  [Discard] [Finish] ┐
+      │ Bench press (Chest)           [Remove]  │ Add exercise                  │
+      │   Set  Reps  Weight (kg)                │ Notes                         │
+      │   1    [8]   [60]   ×                   │ Save as a workout             │
+      │   [+ Add set]                           │                               │
+      └────────────────────────────────────────────────────────────────────────┘
+-->
+<UserControl x:Class="FitApp.Views.Pages.WorkoutSessionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,12,0">
+
+            <!-- ===== Header: name, timer, Finish / Discard ===== -->
+            <DockPanel Margin="0,0,0,4">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="⏱" FontSize="20" VerticalAlignment="Center" Foreground="{DynamicResource SubtleTextBrush}" />
+                    <TextBlock Text="{Binding ElapsedText}" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"
+                               Foreground="{DynamicResource AccentBrush}" Margin="6,0,20,0" MinWidth="80" />
+                    <Button Content="{DynamicResource Workout_Discard}" Command="{Binding DiscardCommand}" Style="{StaticResource SecondaryButton}" />
+                    <Button Content="{DynamicResource Workout_Finish}" Command="{Binding FinishCommand}" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource TitleText}" />
+            </DockPanel>
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource ErrorText}" Margin="0,0,0,12" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="320" />
+                </Grid.ColumnDefinitions>
+
+                <!-- ===== Left: one card per exercise, with its set table ===== -->
+                <StackPanel Grid.Column="0">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <TextBlock Text="{DynamicResource Workout_HowTo}" Style="{StaticResource SubtitleText}" FontSize="13" />
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding Exercises}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <!-- Exercise name, muscle group and Remove -->
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Content="{DynamicResource Workout_RemoveExercise}" Style="{StaticResource SmallButton}"
+                                                    Command="{Binding DataContext.RemoveExerciseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}" />
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                                <TextBlock Text="{Binding Group}" Foreground="{DynamicResource SubtleTextBrush}" Margin="10,4,0,0" />
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <!-- Column headings. The weight heading shows the unit from Settings (kg or lbs). -->
+                                        <Grid Margin="0,4,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="110" />
+                                                <ColumnDefinition Width="130" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{DynamicResource Workout_Set}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13" />
+                                            <TextBlock Grid.Column="1" Text="{DynamicResource Workout_Reps}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                                <TextBlock Text="{DynamicResource Workout_Weight}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="13" />
+                                                <TextBlock Text="{Binding DataContext.WeightUnitText, RelativeSource={RelativeSource AncestorType=UserControl}, StringFormat={} ({0})}"
+                                                           Foreground="{DynamicResource SubtleTextBrush}" FontSize="13" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- One row per set: number, reps, weight, × -->
+                                        <ItemsControl ItemsSource="{Binding Sets}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,3">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="60" />
+                                                            <ColumnDefinition Width="110" />
+                                                            <ColumnDefinition Width="130" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0" Text="{Binding SetNumber}" VerticalAlignment="Center"
+                                                                   FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+                                                        <TextBox Grid.Column="1" Text="{Binding Reps, UpdateSourceTrigger=PropertyChanged}"
+                                                                 Style="{StaticResource InputBox}" Width="90" HorizontalAlignment="Left" />
+                                                        <TextBox Grid.Column="2" Text="{Binding Weight, UpdateSourceTrigger=PropertyChanged}"
+                                                                 Style="{StaticResource InputBox}" Width="110" HorizontalAlignment="Left" />
+                                                        <Button Grid.Column="3" Content="×" Style="{StaticResource SmallButton}" HorizontalAlignment="Left"
+                                                                Command="{Binding DataContext.RemoveSetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <Button Content="{DynamicResource Workout_AddSet}" Style="{StaticResource SmallButton}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                                Command="{Binding DataContext.AddSetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ===== Right: add exercise, notes, save as a workout ===== -->
+                <StackPanel Grid.Column="2">
+
+                    <!-- Add an exercise from the library -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Workout_AddExercise}" Style="{StaticResource CardTitle}" />
+                            <ListBox ItemsSource="{Binding AllExercises}" SelectedItem="{Binding ExerciseToAdd}"
+                                     Style="{StaticResource SimpleList}" Height="200">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding MuscleGroup}" Opacity="0.7" Margin="8,0,0,0" />
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Button Content="{DynamicResource Workout_AddExercise}" Command="{Binding AddExerciseCommand}"
+                                    Style="{StaticResource PrimaryButton}" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Notes: how it felt, what to change next time -->
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Workout_Notes}" Style="{StaticResource CardTitle}" />
+                            <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}"
+                                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" VerticalScrollBarVisibility="Auto" />
+                            <TextBlock Text="{DynamicResource Workout_NotesHint}" Style="{StaticResource SubtitleText}" FontSize="12" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Save the exercise list as a workout, to pick it again on the Home page -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Workout_SaveAsTemplate}" Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{DynamicResource Workout_SaveAsTemplateHint}" Style="{StaticResource SubtitleText}" FontSize="12" />
+                            <TextBlock Text="{DynamicResource Workout_TemplateName}" Style="{StaticResource LabelText}" />
+                            <TextBox Text="{Binding TemplateName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputBox}" />
+                            <Button Content="{DynamicResource Workout_SaveTemplate}" Command="{Binding SaveAsTemplateCommand}"
+                                    Style="{StaticResource SecondaryButton}" Margin="0,10,0,0" />
+                            <TextBlock Text="{Binding TemplateMessage}" Style="{StaticResource SubtitleText}" FontSize="13" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

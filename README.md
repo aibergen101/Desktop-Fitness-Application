@@ -22,7 +22,8 @@ FitApp/
 ├── Data/         AppDbContext, DatabaseInitializer (seeding), foods.json, exercises.json
 ├── Services/     AuthService (PBKDF2), NavigationService, ThemeService, LanguageService,
 │                 SettingsService, UnitConverter, NutritionCalculator (formulas),
-│                 NutritionService (food log, water, meal plans), AppServices (shared instances)
+│                 NutritionService (food log, water, meal plans),
+│                 WorkoutService (exercises, saved workouts, sessions), AppServices (shared instances)
 ├── ViewModels/   one ViewModel per screen; Pages/ holds the seven sidebar pages
 ├── Views/        the XAML for each screen; Pages/ holds the sidebar pages
 ├── Converters/   small XAML helpers (e.g. show a panel only on its onboarding step)
@@ -38,12 +39,23 @@ FitApp/
 So moving to another screen is just `AppServices.Navigation.NavigateTo(new LoginViewModel())`.
 After login, `ShellViewModel` does the same for the sidebar pages with its `CurrentPage`.
 
+## Workouts
+
+- **Home** offers three ways to train: today's planned workout (from the Calendar), a saved workout, or an empty workout.
+- **Workout session** (`WorkoutSessionViewModel`): a timer, a set table (reps and weight) per exercise,
+  add/remove exercises, notes, and "Save as a workout" to reuse the exercise list. Finish saves a
+  `WorkoutSession` with its `WorkoutSet` rows. While a workout runs, the Shell keeps it, so the Home
+  button brings it back after visiting another page.
+- **Exercises**: the library grouped by muscle group, with a looping technique video
+  (`Media/Exercises/*.mp4`, placeholder until the clips are added), steps, tips and common mistakes.
+  Users can add custom exercises (no video) and delete them while they are unused.
+
 ## Build order
 
 1. ✅ Project skeleton: database models, seed data, navigation, themes
 2. ✅ Welcome screen, onboarding, registration and login
 3. ✅ Nutrition page and calculator
-4. Exercise library and workout session with notes
+4. ✅ Exercise library and workout session with notes
 5. Progress charts
 6. Calendar
 7. Profile and settings: units and languages

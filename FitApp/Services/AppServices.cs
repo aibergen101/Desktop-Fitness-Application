@@ -13,4 +13,5 @@ public static class AppServices
     public static ThemeService Theme { get; } = new();
     public static LanguageService Language { get; } = new();
     public static NutritionService Nutrition { get; } = new();
+    public static WorkoutService Workouts { get; } = new();
 }
