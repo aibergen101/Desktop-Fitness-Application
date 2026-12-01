@@ -38,6 +38,7 @@
             <DataTemplate DataType="{x:Type pages:HomeViewModel}"><pageViews:HomeView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:ExercisesViewModel}"><pageViews:ExercisesView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:NutritionViewModel}"><pageViews:NutritionView /></DataTemplate>
+            <DataTemplate DataType="{x:Type pages:ProgressViewModel}"><pageViews:ProgressView /></DataTemplate>
             <!-- The running workout, opened from Home -->
             <DataTemplate DataType="{x:Type pages:WorkoutSessionViewModel}"><pageViews:WorkoutSessionView /></DataTemplate>
             <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pageViews:SettingsView /></DataTemplate>
